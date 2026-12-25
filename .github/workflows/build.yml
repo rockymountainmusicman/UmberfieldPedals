@@ -93,10 +93,10 @@ jobs:
             $vst3 = "$env:CommonProgramFiles\VST3\Umberfield Audio\$name.vst3"; $app = "$env:ProgramFiles\Umberfield Audio\$name\$name.exe"
             if (-not (Test-Path $vst3) -or -not (Test-Path $app)) { throw "The $name installer left out the plugin or the app" }
 
-            $run = Start-Process $app -PassThru
-            Start-Sleep 8
             (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
-            (New-Object -ComObject WScript.Shell).AppActivate($run.Id) | Out-Null; Start-Sleep 2
+            $run = Start-Process $app -PassThru
+            Start-Sleep 10
+            $run.Refresh(); if ($run.MainWindowHandle -eq 0) { throw "The $name app opened no window" }
             $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
             $shot = New-Object System.Drawing.Bitmap $area.Width, $area.Height
             [System.Drawing.Graphics]::FromImage($shot).CopyFromScreen(0, 0, 0, 0, $shot.Size)
