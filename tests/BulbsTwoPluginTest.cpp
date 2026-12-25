@@ -1,5 +1,9 @@
 // Draws The Bulbs Two to PNG and checks its state, presets and layouts.   TheBulbsTwoCheck <folder> [file.wav ...]
-#include "../bulbstwo/PluginEditor.h"
+#if BULBS_TWO_PLAIN_PANEL
+ #include "../bulbstwo/plain/PluginEditor.h"
+#else
+ #include "../bulbstwo/PluginEditor.h"
+#endif
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <cstdio>
 static int fails = 0;

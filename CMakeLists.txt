@@ -69,7 +69,19 @@ juce_add_binary_data(PedalFonts NAMESPACE PedalFonts HEADER_NAME PedalFonts.h SO
 umberfield_pedal(TheUsher   usher   "The Usher"   Ushr "Two-stage blues overdrive" SOURCES usher/Usher.cpp common/Processor.cpp LIBS PedalFonts)
 umberfield_pedal(BurntUmber umber   "Burnt Umber" Umbr "Mid-forward overdrive"     SOURCES umber/Umber.cpp common/Processor.cpp LIBS PedalFonts)
 umberfield_pedal(TheUlysses ulysses "The Ulysses" Ulys "Hard distortion"           SOURCES ulysses/Ulysses.cpp common/Processor.cpp LIBS PedalFonts)
-umberfield_pedal(TheBulbsTwo bulbstwo "The Bulbs Two" Blb2 "Tube saturator with six more tubes" SOURCES bulbstwo/PluginProcessor.cpp bulbstwo/PluginEditor.cpp LIBS juce::juce_dsp)
+# The Bulbs Two has two panels with the same knobs in the same places: the 1940s table radio, and the plain one it began with (-DBULBS_TWO_PLAIN_PANEL=ON)
+option(BULBS_TWO_PLAIN_PANEL "Build The Bulbs Two with its plain panel" OFF)
+juce_add_binary_data(BulbsTwoFonts NAMESPACE BulbsTwoFonts HEADER_NAME BulbsTwoFonts.h SOURCES
+    assets/fonts/GrandHotel-Regular.ttf assets/fonts/Federo-Regular.ttf assets/fonts/Barlow-Medium.ttf assets/fonts/Barlow-SemiBold.ttf)
+set(bulbs_two_editor bulbstwo/PluginEditor.cpp)
+if(BULBS_TWO_PLAIN_PANEL)
+    set(bulbs_two_editor bulbstwo/plain/PluginEditor.cpp)
+endif()
+umberfield_pedal(TheBulbsTwo bulbstwo "The Bulbs Two" Blb2 "Tube saturator with six more tubes" SOURCES bulbstwo/PluginProcessor.cpp ${bulbs_two_editor} LIBS juce::juce_dsp BulbsTwoFonts)
+if(BULBS_TWO_PLAIN_PANEL)
+    target_compile_definitions(TheBulbsTwo PRIVATE BULBS_TWO_PLAIN_PANEL=1)
+    target_compile_definitions(TheBulbsTwoCheck PRIVATE BULBS_TWO_PLAIN_PANEL=1)
+endif()
 
 # the circuits alone, without JUCE
 enable_testing()

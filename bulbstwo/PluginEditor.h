@@ -1,10 +1,32 @@
 #pragma once
 
 #include "PluginProcessor.h"
-#include "Look.h"
 #include "../common/UserPresets.h"
 
-// Live view of the tube's static transfer curve for the current drive / bias / tube / wiring.
+// The Bulbs Two's panel: a streamlined table radio of about 1940, in marbled jade with butterscotch knobs and brass trim. Every control
+// sits where it does on the plain panel (plain/), and the window is the same size.
+class RadioLook : public juce::LookAndFeel_V4
+{
+public:
+    RadioLook();
+    void drawRotarySlider (juce::Graphics&, int, int, int, int, float pos, float start, float end, juce::Slider&) override;
+    void drawButtonBackground (juce::Graphics&, juce::Button&, const juce::Colour&, bool over, bool down) override;
+    void drawComboBox (juce::Graphics&, int, int, bool, int, int, int, int, juce::ComboBox&) override;
+    juce::Label* createSliderTextBox (juce::Slider&) override;
+    juce::Font getComboBoxFont (juce::ComboBox&) override;
+    juce::Font getTextButtonFont (juce::TextButton&, int) override;
+    juce::Font getPopupMenuFont() override;
+};
+
+// The cabinet itself. It never changes, so it is drawn once and kept.
+class RadioCabinet : public juce::Component
+{
+public:
+    RadioCabinet() { setBufferedToImage (true); setInterceptsMouseClicks (false, false); }
+    void paint (juce::Graphics&) override;
+};
+
+// Live view of the tube's static transfer curve for the current drive / bias / tube / wiring, on the radio's lit dial.
 class BulbCurveView : public juce::Component
 {
 public:
@@ -14,7 +36,7 @@ private:
     BulbsTwoProcessor& proc;
 };
 
-// Six glass bulbs; the selected one glows. Bound to the "tube" choice parameter.
+// Six tubes behind the glass; the selected one glows. Bound to the "tube" choice parameter.
 class BulbSelector : public juce::Component
 {
 public:
@@ -38,7 +60,6 @@ public:
     explicit BulbsTwoEditor (BulbsTwoProcessor&);
     ~BulbsTwoEditor() override;
 
-    void paint (juce::Graphics&) override;
     void resized() override;
 
 private:
@@ -48,14 +69,16 @@ private:
     struct Knob { juce::Slider s; juce::Label l; std::unique_ptr<SA> att; };
 
     void timerCallback() override;
+    void setupLabel (juce::Label&, const juce::String& title);
     void setupKnob (Knob&, const juce::String& id, const juce::String& title, const juce::String& suffix);
 
-    PedalLookAndFeel look { juce::Colour (0xffffa63d) };   // must stay the first member
+    RadioLook look;   // must stay the first member
 
     BulbsTwoProcessor& processor;
     juce::Component content;   // drawn at a fixed base size and scaled to the window
     static constexpr int baseW = 920, baseH = 560;
 
+    RadioCabinet cabinet;
     BulbSelector selector;
     BulbCurveView curve;
     juce::ComboBox modeBox;

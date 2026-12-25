@@ -1,5 +1,9 @@
 #include "PluginProcessor.h"
-#include "PluginEditor.h"
+#if BULBS_TWO_PLAIN_PANEL
+ #include "plain/PluginEditor.h"
+#else
+ #include "PluginEditor.h"
+#endif
 
 using APF = juce::AudioParameterFloat;
 using APC = juce::AudioParameterChoice;
