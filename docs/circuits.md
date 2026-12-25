@@ -1,0 +1,31 @@
+# From the circuits to the code
+
+Signals are in volts. Full scale in the host is 1 V, about the hottest peak of a guitar straight into an interface. The three pedals run at
+about 192 kHz inside (4x at 44.1 and 48 kHz), through half-band filters that add 5 samples of delay, which is reported to the host.
+`tests/DspTest.cpp` checks the numbers below.
+
+## The Usher
+After the Boss BD-2. Part values from the published parts list of a clone (PedalPCB Cobalt Drive) and a published bench analysis of it (Chuck D. Bones, forum.pedalpcb.com).
+
+- Two discrete amplifiers with ganged gain. First: 1.5k and 150n to ground, 22k plus the 250k pot with 47p. Second: 2.2k and 1u, 33k plus the pot with 100p. Finite open-loop gain holds each near 40 dB, as measured on the bench.
+- Between them a fixed Fender-style tone stack (100k, 220p, 100n, 47n, 330k, 1M, 15k: treble 0, middle 6, bass 10), solved as a network.
+- After them: a 6 dB treble cut (5.6k, 5.6n, 5.6n), the tone control, and a 6 dB bump at 120 Hz.
+- The bench found the clipping diodes make no audible difference, so they are left out. The distortion is the amplifiers running out of supply.
+
+Approximated, because the schematic drawing itself was not available: the tone control's exact wiring (a shelf either way, flat at noon), the width of the 120 Hz bump, how softly each side of the amplifiers gives in, and one fixed loss of 7.5 dB that brings the total to the 52 dB measured on the bench. "Fat" follows the published description of the Waza version's Custom mode in direction, not in exact values.
+
+## Burnt Umber
+After the Ibanez TS808. Values from ElectroSmash's analysis.
+
+- 4.7k and 47n to ground, 51k plus a 500k pot in the feedback with 51p and two silicon diodes. The diode voltage is solved at every step (BDF2 and Newton).
+- Tone: 1k and 0.22u, then a 20k pot, 220 ohms and 0.22u around the second amplifier, as one exact transfer function.
+- "More Lows" makes the 47n a 220n, a common modification.
+
+## The Ulysses
+After the ProCo RAT. Values from ElectroSmash's analysis.
+
+- LM308 with 30 pF: 0.3 V per microsecond and about 0.9 MHz, solved together with its feedback network (100k pot, 100p, 47 ohms with 2.2u, 560 ohms with 4.7u).
+- 1k into a pair of diodes to ground: silicon (1N914), germanium or red LEDs. Then 1.5k plus the 100k filter pot into 3.3n.
+
+## The Bulbs Two
+The engine and the layout of The Bulbs, with six other tubes: 12AY7, 6SL7, EF86, EL84, 6L6 and 6550. Like the first six these are voicings of how each tube tends to behave, not circuit models. "Pentode" wiring on the 12AY7 and 6SL7, which are triodes, is a sound choice and not something the real tube can do.

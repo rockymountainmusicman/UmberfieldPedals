@@ -1,0 +1,5 @@
+# file name | product | Windows AppId | folder | four-letter code
+TheUsher|The Usher|585EE291-630A-4B61-AFD1-E9B45058C6D3|usher|Ushr
+BurntUmber|Burnt Umber|D30981F6-EC21-427C-94B0-36756204B1DA|umber|Umbr
+TheUlysses|The Ulysses|9070E738-525E-4CDC-AD13-F926A65CB3DD|ulysses|Ulys
+TheBulbsTwo|The Bulbs Two|25A581FE-73B9-49D1-88BC-0274AF0DFDD1|bulbstwo|Blb2

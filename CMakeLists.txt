@@ -1,0 +1,79 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(UmberfieldPedals VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+include(FetchContent)
+FetchContent_Declare(
+    JUCE
+    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+    GIT_TAG 8.0.12
+    GIT_SHALLOW ON)
+FetchContent_MakeAvailable(JUCE)
+
+# ---- one call for each pedal: folder, product name, four-letter code, one line about it, sources, link libraries ----
+function(umberfield_pedal target folder product code description)
+    cmake_parse_arguments(P "" "" "SOURCES;LIBS" ${ARGN})
+    string(TOLOWER ${target} id)
+    juce_add_plugin(${target}
+        COMPANY_NAME "Umberfield Audio"
+        PLUGIN_MANUFACTURER_CODE Ufau
+        PLUGIN_CODE ${code}
+        FORMATS VST3 Standalone AU
+        PLUGIN_NAME "${product}"
+        PRODUCT_NAME "${product}"
+        DESCRIPTION "${description}"
+        BUNDLE_ID com.umberfieldaudio.${id}
+        MICROPHONE_PERMISSION_ENABLED TRUE
+        MICROPHONE_PERMISSION_TEXT "${product} needs your audio input to process it."
+        IS_SYNTH FALSE
+        NEEDS_MIDI_INPUT FALSE
+        NEEDS_MIDI_OUTPUT FALSE
+        COPY_PLUGIN_AFTER_BUILD FALSE
+        VST3_CATEGORIES Fx Distortion
+        ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/${folder}/icon/icon.png")
+
+    # JUCE has just made an .ico or .icns from icon.png. Ours go in their place: they have a simpler drawing for the small sizes.
+    get_target_property(icon_file ${target} JUCE_ICON_FILE)
+    if(icon_file)
+        get_filename_component(ext "${icon_file}" EXT)
+        configure_file("${CMAKE_CURRENT_SOURCE_DIR}/${folder}/icon/icon${ext}" "${icon_file}" COPYONLY)
+    endif()
+
+    target_sources(${target} PRIVATE ${P_SOURCES})
+    target_compile_definitions(${target} PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 $<$<PLATFORM_ID:Windows>:JUCE_ASIO=1>)
+    target_link_libraries(${target}
+        PRIVATE juce::juce_audio_utils ${P_LIBS}
+        PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+
+    # the panel to PNG, and the plugin's state, presets, bypass and mono checks:
+    #   cmake --build build --target <target>Check, then run it with a folder to draw into (on Linux without a screen: xvfb-run)
+    juce_add_console_app(${target}Check PRODUCT_NAME "${target}Check")
+    set_target_properties(${target}Check PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    set(check tests/PluginTest.cpp)
+    if("${target}" STREQUAL "TheBulbsTwo")
+        set(check tests/BulbsTwoPluginTest.cpp)
+    endif()
+    target_sources(${target}Check PRIVATE ${check} ${P_SOURCES})
+    target_compile_definitions(${target}Check PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(${target}Check PRIVATE juce::juce_audio_utils ${P_LIBS} juce::juce_recommended_config_flags)
+endfunction()
+
+juce_add_binary_data(PedalFonts NAMESPACE PedalFonts HEADER_NAME PedalFonts.h SOURCES
+    assets/fonts/Barlow-Medium.ttf assets/fonts/Barlow-SemiBold.ttf
+    assets/fonts/Limelight-Regular.ttf assets/fonts/Yesteryear-Regular.ttf assets/fonts/IMFellEnglishSC.ttf)
+
+umberfield_pedal(TheUsher   usher   "The Usher"   Ushr "Two-stage blues overdrive" SOURCES usher/Usher.cpp common/Processor.cpp LIBS PedalFonts)
+umberfield_pedal(BurntUmber umber   "Burnt Umber" Umbr "Mid-forward overdrive"     SOURCES umber/Umber.cpp common/Processor.cpp LIBS PedalFonts)
+umberfield_pedal(TheUlysses ulysses "The Ulysses" Ulys "Hard distortion"           SOURCES ulysses/Ulysses.cpp common/Processor.cpp LIBS PedalFonts)
+umberfield_pedal(TheBulbsTwo bulbstwo "The Bulbs Two" Blb2 "Tube saturator with six more tubes" SOURCES bulbstwo/PluginProcessor.cpp bulbstwo/PluginEditor.cpp LIBS juce::juce_dsp)
+
+# the circuits alone, without JUCE
+enable_testing()
+add_executable(PedalDspTest tests/DspTest.cpp)
+add_test(NAME PedalDspTest COMMAND PedalDspTest)
+add_executable(BulbsTwoDspTest tests/BulbsTwoDspTest.cpp)
+add_test(NAME BulbsTwoDspTest COMMAND BulbsTwoDspTest)

@@ -1,0 +1,29 @@
+# Umberfield Audio pedals
+
+Four guitar plugins (VST3, Audio Unit and standalone), built with JUCE 8. Each has its own installer.
+
+| | |
+|---|---|
+| **The Usher** | A two-stage blues overdrive. Two amplifiers run out of volts one after the other, with a tone stack between them. Regular and Fat voices. |
+| **Burnt Umber** | A warm, mid-forward overdrive that keeps the clean guitar underneath. Classic or More Lows. |
+| **The Ulysses** | A hard distortion with a slow, smooth-topped amplifier. Clips on silicon, germanium or LEDs. |
+| **The Bulbs Two** | The Bulbs with six more tubes: 12AY7, 6SL7, EF86, EL84, 6L6, 6550. |
+
+How the circuits were modelled, and what is approximated: [docs/circuits.md](docs/circuits.md). These are independent designs and are not affiliated with or endorsed by the makers of any pedal or tube named there.
+
+## Installing
+Every push builds the installers on GitHub. Open the newest run under **Actions** and download from its artifacts:
+
+- **Pedals-Windows** (from *Build*): run the `-Setup.exe` of the pedal you want. The plugin goes to `C:\Program Files\Common Files\VST3\Umberfield Audio`.
+- **Pedals-Mac** (from *Build Mac*): open the `.pkg`. It is not signed, so the first time open *System Settings > Privacy & Security* and click *Open Anyway*.
+- **Pedals-Linux** (from *Build*): unpack the `.tar.gz` and run `./install.sh`.
+
+## Building
+```
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel 4
+ctest --test-dir build -C Release --output-on-failure
+```
+`cmake --build build --target TheUsherCheck` (or `BurntUmberCheck`, `TheUlyssesCheck`, `TheBulbsTwoCheck`) makes a program that checks the plugin and draws its panel to a picture.
+
+The fonts are under the SIL Open Font License; each licence is in `assets/fonts`.
