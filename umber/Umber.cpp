@@ -110,5 +110,5 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
     return new ProcessorFor<umber::Circuit> (Spec { "Burnt Umber", "A warm overdrive that keeps your guitar in the middle of the picture",
         { "Drive", "Tone", "Level" }, { "How much paint. Even at 0 there is some grit; your clean guitar always stays underneath", "Darker to the left, brighter to the right", "How loud it leaves the pedal. Turn it up with little drive to push an amp" },
         "Lows", { "Classic", "More Lows" }, "Classic trims the low strings before the grit, which keeps it tight. More Lows lets them through",
-        { { "First Coat", 4, 5, 7.0f, 0 }, { "Primer", 0.5f, 5.5f, 7.6f, 0 }, { "Raw Sienna", 3, 5, 6.2f, 1 }, { "Tighten the Amp", 1, 6, 9.0f, 0 }, { "Thick Impasto", 7, 4, 5.8f, 1 }, { "Lead in Oils", 8.5f, 5, 6.3f, 0 }, { "Dark Varnish", 6, 2, 6.1f, 1 }, { "All the Paint", 10, 5, 6.2f, 0 } } });
+        { { "First Coat", 4, 5, 7.0f, 0 }, { "Primer", 0.5f, 5.5f, 7.6f, 0 }, { "Raw Sienna", 3, 5, 6.2f, 1 }, { "Tighten the Amp", 1, 6, 8.4f, 0 }, { "Thick Impasto", 7, 4, 5.8f, 1 }, { "Lead in Oils", 8.5f, 5, 6.3f, 0 }, { "Dark Varnish", 6, 2, 6.1f, 1 }, { "All the Paint", 10, 5, 6.2f, 0 } } });
 }

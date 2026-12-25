@@ -30,7 +30,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout BulbsTwoProcessor::createLay
     l.add (fl ("mix",    "Mix",    { 0.f, 100.f, 0.1f }, 100.f, 0));
     l.add (fl ("hp",     "High-pass", { 20.f, 1000.f, 1.f, 0.35f }, 20.f, 0));
     l.add (fl ("lp",     "Low-pass",  { 1000.f, 20000.f, 1.f, 0.35f }, 20000.f, 0));
-    l.add (fl ("output", "Output", { -18.f, 18.f, 0.1f }, 0.f, 1));
+    l.add (fl ("output", "Output", { -18.f, 18.f, 0.1f }, -3.8f, 1));
     return l;
 }
 
@@ -164,16 +164,16 @@ namespace
     {
         static const std::vector<Preset> t {
             { "Default",             {} },
-            { "Tweed Front End",     { { "tube", 0 }, { "mode", 0 }, { "drive", 4.5f }, { "bias", 0.5f } } },
-            { "Old Radio Warmth",    { { "tube", 1 }, { "mode", 0 }, { "drive", 2.5f }, { "lp", 9000.f } } },
-            { "Forties Combo",       { { "tube", 1 }, { "mode", 0 }, { "drive", 6.f }, { "hp", 70.f }, { "lp", 6500.f } } },
-            { "Early British Lead",  { { "tube", 2 }, { "mode", 1 }, { "drive", 5.f }, { "hp", 120.f } } },
-            { "Chime",               { { "tube", 3 }, { "mode", 1 }, { "drive", 2.5f }, { "hp", 80.f } } },
-            { "Chime Pushed",        { { "tube", 3 }, { "mode", 1 }, { "drive", 6.f }, { "hp", 100.f }, { "lp", 10000.f } } },
-            { "Big American Clean",  { { "tube", 4 }, { "mode", 1 }, { "drive", 2.f } } },
-            { "Big American Dirty",  { { "tube", 4 }, { "mode", 1 }, { "drive", 7.f }, { "hp", 70.f }, { "lp", 9000.f } } },
-            { "Bass Stack",          { { "tube", 5 }, { "mode", 1 }, { "drive", 5.f }, { "lp", 7000.f } } },
-            { "Mix Bus Glow",        { { "tube", 5 }, { "mode", 0 }, { "drive", 2.f }, { "mix", 60.f } } },
+            { "Tweed Front End",     { { "tube", 0 }, { "mode", 0 }, { "drive", 4.5f }, { "bias", 0.5f }, { "output", -7.2f } } },
+            { "Old Radio Warmth",    { { "tube", 1 }, { "mode", 0 }, { "drive", 2.5f }, { "lp", 9000.f }, { "output", -3.6f } } },
+            { "Forties Combo",       { { "tube", 1 }, { "mode", 0 }, { "drive", 6.f }, { "hp", 70.f }, { "lp", 6500.f }, { "output", -11.2f } } },
+            { "Early British Lead",  { { "tube", 2 }, { "mode", 1 }, { "drive", 5.f }, { "hp", 120.f }, { "output", -12.8f } } },
+            { "Chime",               { { "tube", 3 }, { "mode", 1 }, { "drive", 2.5f }, { "hp", 80.f }, { "output", -1.8f } } },
+            { "Chime Pushed",        { { "tube", 3 }, { "mode", 1 }, { "drive", 6.f }, { "hp", 100.f }, { "lp", 10000.f }, { "output", -10.4f } } },
+            { "Big American Clean",  { { "tube", 4 }, { "mode", 1 }, { "drive", 2.f }, { "output", 2.7f } } },
+            { "Big American Dirty",  { { "tube", 4 }, { "mode", 1 }, { "drive", 7.f }, { "hp", 70.f }, { "lp", 9000.f }, { "output", -9.2f } } },
+            { "Bass Stack",          { { "tube", 5 }, { "mode", 1 }, { "drive", 5.f }, { "lp", 7000.f }, { "output", -1.5f } } },
+            { "Mix Bus Glow",        { { "tube", 5 }, { "mode", 0 }, { "drive", 2.f }, { "mix", 60.f }, { "output", 0.f } } },
         };
         return t;
     }
@@ -192,11 +192,10 @@ void BulbsTwoProcessor::applyPreset (int index)
     const auto& t = presetTable();
     if (! juce::isPositiveAndBelow (index, (int) t.size())) return;
 
-    const juce::StringArray keep { "output" };
+    // every preset sets the output too, so that they all come out about as loud: 3 dB over a dry Telecaster, or level with it for the mix bus
     for (auto* prm : getParameters())
         if (auto* p = dynamic_cast<juce::RangedAudioParameter*> (prm))
-            if (! keep.contains (p->paramID))
-                p->setValueNotifyingHost (p->getDefaultValue());
+            p->setValueNotifyingHost (p->getDefaultValue());
 
     for (const auto& kv : t[(size_t) index].values)
         if (auto* p = apvts.getParameter (kv.first))
