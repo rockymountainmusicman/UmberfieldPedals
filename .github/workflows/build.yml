@@ -104,6 +104,10 @@ jobs:
             if ($run.HasExited) { throw "The $name app closed by itself with $($run.ExitCode)" }
             Stop-Process $run
 
+            # maximize, restore, and drag the corner and an edge far past the screen
+            & pwsh -File tests\window-test.ps1 $app "$pwd\check\$file-window"
+            if ($LASTEXITCODE -ne 0) { throw "The $name window did not behave: $LASTEXITCODE wrong" }
+
             $test = Start-Process pluginval\pluginval.exe -ArgumentList '--strictness-level', '10', '--validate-in-process', '--validate', "`"$vst3`"" -NoNewWindow -Wait -PassThru -RedirectStandardOutput "check\$file-pluginval.txt"
             Get-Content "check\$file-pluginval.txt" -Tail 8
             if ($test.ExitCode -ne 0) { throw "pluginval stopped with $($test.ExitCode) on $name" }

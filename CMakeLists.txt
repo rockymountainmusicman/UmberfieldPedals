@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(UmberfieldPedals VERSION 0.1.1 LANGUAGES C CXX)
+project(UmberfieldPedals VERSION 0.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -48,6 +48,10 @@ function(umberfield_pedal target folder product code description)
     target_link_libraries(${target}
         PRIVATE juce::juce_audio_utils ${P_LIBS}
         PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+
+    # the standalone app's window: a maximize button, and a corner grip that stops at the edges of the screen
+    target_sources(${target}_Standalone PRIVATE common/StandaloneApp.cpp)
+    target_compile_definitions(${target}_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
 
     # the panel to PNG, and the plugin's state, presets, bypass and mono checks:
     #   cmake --build build --target <target>Check, then run it with a folder to draw into (on Linux without a screen: xvfb-run)
