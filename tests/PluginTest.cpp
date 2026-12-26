@@ -37,6 +37,7 @@ int main (int argc, char** argv)
     {   auto p = make (in, out, rate); const auto y = play (*p, chord (out, 0.4f)); check (y.getMagnitude (0, y.getNumSamples()) > 0.01f && y.getMagnitude (0, y.getNumSamples()) < 6, "sound in every layout"); check (y.getMagnitude (out - 1, 24000, 24000) > 0.01f, "sound in the last channel"); }
     {   auto p = make(); set (*p, "bypass", 1); p->prepareToPlay (48000, 256); const auto x = chord (2, 0.5f); const auto y = play (*p, x); float d = 0; for (int i = p->getLatencySamples(); i < x.getNumSamples(); ++i) d = std::max (d, std::abs (y.getSample (0, i) - x.getSample (0, i - p->getLatencySamples()))); check (d < 1e-7f, "bypass is only the reported delay"); }
     {   auto p = make(); for (int i = 0; i < p->presetNames().size(); ++i) { p->applyPreset (i); const auto y = play (*p, chord (2, 0.4f)); check (std::isfinite (y.getRMSLevel (0, 0, y.getNumSamples())), "preset " + p->presetNames()[i]); } }
+    {   auto p = make(); const auto& all = p->spec.presets; for (int i = 0; i < (int) all.size(); ++i) if (all[(size_t) i].bookends) { p->applyPreset (i); check (value (*p, "bookends") > 0.5f && value (*p, "trim") > 1, "a preset with Bookends turns it on"); p->applyPreset (0); check (value (*p, "bookends") < 0.5f && value (*p, "trim") == 0.0f, "and the next one puts it back"); } }
     juce::AudioFormatManager formats; formats.registerBasicFormats();
     if (argc > 2)
     {

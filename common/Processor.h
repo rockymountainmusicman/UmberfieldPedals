@@ -6,7 +6,7 @@
 // The plugin around a pedal circuit: three knobs, one switch, input trim, bypass and presets. Each pedal gives a Spec and its circuit.
 namespace pedal
 {
-struct Preset { const char* name; float drive, tone, level; int voice; };
+struct Preset { const char* name; float drive, tone, level; int voice; bool bookends = false; float input = 0.0f; };   // one that needs Bookends turns it on and sets Input. The others leave both alone
 
 struct Spec
 {
@@ -54,6 +54,7 @@ protected:
     virtual void run (float* const*, int channels, int n, const Settings&) = 0;
 
 private:
+    bool rigged = false;                                         // the last preset turned Bookends on, so the next one puts it back
     static juce::AudioProcessorValueTreeState::ParameterLayout layout (const Spec&);
     Settings settings() const;
     std::atomic<float>*pDrive, *pTone, *pLevel, *pVoice, *pTrim, *pBypass, *pSecond, *pExtra;

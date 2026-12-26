@@ -86,12 +86,14 @@ void Processor::applyPreset (int i)
     if (! juce::isPositiveAndBelow (i, (int) spec.presets.size())) return;
     auto set = [this] (const char* id, float v) { auto* q = apvts.getParameter (id); q->beginChangeGesture(); q->setValueNotifyingHost (q->convertTo0to1 (v)); q->endChangeGesture(); };
     const auto& p = spec.presets[(size_t) i]; set ("drive", p.drive); set ("tone", p.tone); set ("level", p.level); set ("voice", (float) p.voice);
+    if (p.bookends || rigged) { set (umberfield::Bookends::switchId, p.bookends ? 1.0f : 0.0f); set ("trim", p.input); }
+    rigged = p.bookends;
 }
 
 void Processor::getStateInformation (juce::MemoryBlock& d) { if (auto xml = apvts.copyState().createXml()) copyXmlToBinary (*xml, d); }
 void Processor::setStateInformation (const void* data, int size)
 {
-    bookends.off();   // songs from before Bookends open without it
+    rigged = false; bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size)) if (xml->hasTagName (apvts.state.getType())) apvts.replaceState (juce::ValueTree::fromXml (*xml));
 }
 }
