@@ -87,7 +87,7 @@ public:
             b = b.reduced (2); juce::Path k; const float n = 6, m = b.getCentreY(); k.startNewSubPath (b.getX(), b.getY()); k.lineTo (b.getRight(), b.getY()); k.lineTo (b.getRight(), m - n); k.addCentredArc (b.getRight(), m, n, n, 0, 0, -juce::MathConstants<float>::pi); k.lineTo (b.getRight(), b.getBottom()); k.lineTo (b.getX(), b.getBottom()); k.lineTo (b.getX(), m + n); k.addCentredArc (b.getX(), m, n, n, 0, juce::MathConstants<float>::pi, 0); k.closeSubPath();
             g.setColour (lit ? red : paper.brighter (over ? 0.6f : 0.25f)); g.fillPath (k); g.setColour (ink); g.strokePath (k, juce::PathStrokeType (2.0f)); g.setColour (lit ? paper : ink); g.setFont (labelBold (17)); g.drawText (t, b, juce::Justification::centred, false);
         };
-        for (int i = 0; i < voices.size(); ++i) { voices[i]->setBounds (450 + i * 94, 398, 90, 38); voices[i]->draw = ticket; }
+        for (int i = 0; i < voices.size(); ++i) { voices[i]->setBounds (450 + i * 71, 398, 68, 38); voices[i]->draw = ticket; }
         for (int i = 0; i < seconds.size(); ++i) { seconds[i]->setBounds (450 + i * 141, 482, 137, 38); seconds[i]->draw = ticket; }
         on.setBounds (764, 532, 112, 46);
         on.draw = [] (juce::Graphics& g, Box b, const juce::String&, bool lit, bool over)              // a little dumbbell
@@ -129,7 +129,7 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new ProcessorFor<strongman::Circuit> (Spec { "The Strongman", "Bends iron bars and guitar notes",
         { "Attack", "Gate", "Level" }, { "How hard the fuzz bites. All the way up is where this circuit lives", "How firmly it shuts between notes. Low lets them ring out, high chops them off. 5 is how the pedal is normally set", "How loud it leaves the pedal" },
-        "Transistors", { "AC160", "OC75", "OC76" }, "AC160: low-noise Telefunkens, smoother, and notes die away gently. OC75: the classic set, chunky, and shuts by itself. OC76: a switching transistor, between the two",
-        { { "Strongman", 10, 5, 5.5f, 0 }, { "Let It Ring", 10, 1, 5.5f, 0 }, { "Chunky Cutoff", 10, 9, 5.5f, 0 }, { "Lighter Lift", 3, 4, 5.8f, 0 }, { "Classic OC75", 10, 5, 5.6f, 1 }, { "Slammed Shut", 10, 9, 5.7f, 1 }, { "Switching Sort", 10, 5, 5.6f, 2 }, { "Rhythm Bar", 6, 6, 5.7f, 2 } },
+        "Transistors", { "AC105", "AC160", "OC75", "OC76" }, "AC105: Umberto's Telefunkens with the cooling fins, from old radio output stages. AC160: low-noise Telefunkens, smooth, and notes die away gently. OC75: the classic set, chunky, and shuts by itself. OC76: a switching transistor, close to the AC105",
+        { { "Strongman", 10, 5, 5.5f, 0 }, { "Let It Ring", 10, 1, 5.5f, 0 }, { "Chunky Cutoff", 10, 9, 5.5f, 0 }, { "Lighter Lift", 3, 4, 5.8f, 0 }, { "Smooth Preamp", 10, 5, 5.5f, 1 }, { "Classic OC75", 10, 5, 5.6f, 2 }, { "Slammed Shut", 10, 9, 5.7f, 2 }, { "Switching Sort", 10, 5, 5.6f, 3 }, { "Rhythm Bar", 6, 6, 5.7f, 3 } },
         "Plugged Into", { "Guitar", "Another Pedal" }, "This circuit loads a guitar's pickup, and that is part of its sound. Pick Guitar for a guitar recorded straight in, and Another Pedal when something else comes before it" });
 }

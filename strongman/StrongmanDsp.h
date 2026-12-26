@@ -16,6 +16,8 @@ struct Set { Transistor q[3]; double Rbase, Rsecond, Rthird; };  // the three tr
 inline const Set& kit (int which)
 {
     static const Set sets[] = {
+        // Telefunken AC105, the long glass one with a cooling fin: a small radio's output transistor. A bigger crystal, so more leakage and capacitance, and modest gain
+        { { { 22.0e-6, 40, 5.5e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 }, { 22.0e-6, 45, 4.5e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 }, { 22.0e-6, 65, 5.0e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 } }, 6.8e3, 47.0e3, 8.2e3 },
         // Telefunken AC160: low noise, so little leakage, and more gain. The base resistor is the
         // 100k of the low-leakage originals, and the second collector's is trimmed until the third rests where a vintage one does, near 8.3 V
         { { { 9.0e-6, 85, 1.1e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 }, { 9.0e-6, 85, 0.9e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 }, { 9.0e-6, 115, 1.3e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 } }, 100.0e3, 82.0e3, 8.2e3 },
@@ -23,7 +25,7 @@ inline const Set& kit (int which)
         { { { 14.0e-6, 65, 4.0e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 }, { 14.0e-6, 70, 3.0e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 }, { 14.0e-6, 110, 3.5e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 } }, 10.0e3, 47.0e3, 8.2e3 },
         // OC76: a switching transistor, less gain and as much leakage
         { { { 18.0e-6, 45, 4.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 50, 3.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 75, 4.0e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 } }, 10.0e3, 47.0e3, 8.2e3 } };
-    return sets[(size_t) std::clamp (which, 0, 2)];
+    return sets[(size_t) std::clamp (which, 0, 3)];
 }
 
 struct Parts

@@ -8,7 +8,7 @@ Six guitar plugins (VST3, Audio Unit and standalone), built with JUCE 8. Each ha
 | **Burnt Umber** | A warm, mid-forward overdrive that keeps the clean guitar underneath. Classic or More Lows. |
 | **The Ulysses** | A hard distortion with a slow, smooth-topped amplifier. Clips on silicon, germanium or LEDs. |
 | **Free Range Hen** | Umberto's own germanium treble booster, 126 of them built by hand from 2012. Tone, Energy and Volume, a cold or hot transistor, and the guitar's pickup in the circuit. |
-| **The Strongman** | A three-transistor germanium fuzz after the Mk II Tone Bender. Attack, Gate and Level, and three sets of PNP transistors: low-noise AC160, OC75 or OC76. |
+| **The Strongman** | A three-transistor germanium fuzz after the Mk II Tone Bender. Attack, Gate and Level, and four sets of PNP transistors: Telefunken AC105 or AC160, OC75 or OC76. |
 | **The Bulbs Two** | The Bulbs with six more tubes: 12AY7, 6SL7, EF86, EL84, 6L6, 6550. Its panel is a 1940s table radio; the plain one it began with is kept in `bulbstwo/plain` (`-DBULBS_TWO_PLAIN_PANEL=ON`). |
 
 How the circuits were modelled, and what is approximated: [docs/circuits.md](docs/circuits.md). These are independent designs and are not affiliated with or endorsed by the makers of any pedal or tube named there.
