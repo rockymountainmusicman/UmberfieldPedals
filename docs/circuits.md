@@ -39,3 +39,15 @@ Umberto's own pedal, wired as the D*A*M Red Rooster stripboard layout (a Rangema
 - The transistor's gain (78), saturation current and capacitances were fitted to nine of Umberto's NAM captures of a real one, with one set of values for all nine and only the knobs free. The remaining error is 2 to 5 % of the signal's energy, averaged over quiet, normal and loud playing.
 - "Cold" and "Hot" are 14 degrees C below and 16 above room temperature. Leakage doubles every 9 degrees. The captures were all made at one temperature, so this part comes from textbook germanium behaviour, not from a measured Hen.
 - "Guitar" puts a single coil's inductance, its lead and the guitar's own pots between the recording and the circuit, because the Hen loads a pickup heavily. These are typical Telecaster values, not measured ones. "Another Pedal" drives it from 1k.
+
+## The Strongman
+After the Sola Sound Tone Bender Professional Mk II (1966). The whole circuit, three transistors and all, is solved at once about 192,000 times a second. `tests/StrongmanDspTest.cpp` checks it.
+
+- 10n to ground and 4.7u into the first transistor (10k collector resistor), 100n into a pair with 100k feedback, 1k Attack pot with 4.7u, then 470 ohms and 8.2k at the last collector, and 10n into the 100k audio Level pot. Values from published parts lists (Aion FX Deimos, pedalparts.co.uk, vero-p2p).
+- The real pedal is PNP with its plus side grounded, so it needs its supply turned round to share a normal one. Here every sign is turned round instead, which is the same circuit.
+- Nothing but its own leakage turns the first transistor on. That is why the pedal shuts by itself when a note gets quiet. The gate you hear is the circuit, not an added noise gate.
+- With OC75s and Gate at 5 the collectors rest at 8.5, 0.12 and 8.3 V. Vintage ones are reported at 8.5, 0.13 to 0.32 and 7.5 to 8.5 V.
+- Gate is the second transistor's collector resistor, a trimmer in many builds. 5 is the normal value. The original has only Attack and Level.
+- AC160 is a low-noise PNP made by Telefunken for audio preamplifiers. It has less leakage, so that set uses the 100k base resistor of the low-leakage originals, and 82k at the second collector to rest at about the same voltages.
+
+Approximated: no datasheet curves or measured parts were available for the three transistor types. Gain, leakage, capacitance and speed are typical values for each kind, chosen so the resting voltages match, and not measurements. "Guitar" uses the Free Range Hen's typical Telecaster pickup. Room temperature only. The hardest notes at the top of the neck leave false tones about 47 dB down.

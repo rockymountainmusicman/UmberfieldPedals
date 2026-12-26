@@ -75,6 +75,7 @@ umberfield_pedal(BurntUmber umber   "Burnt Umber" Umbr "Mid-forward overdrive"  
 umberfield_pedal(TheUlysses ulysses "The Ulysses" Ulys "Hard distortion"           SOURCES ulysses/Ulysses.cpp common/Processor.cpp LIBS PedalFonts)
 juce_add_binary_data(HenArt NAMESPACE HenArt HEADER_NAME HenArt.h SOURCES hen/art/hen-ink.png)
 umberfield_pedal(FreeRangeHen hen "Free Range Hen" Frhn "Germanium treble booster" SOURCES hen/Hen.cpp common/Processor.cpp LIBS PedalFonts HenArt)
+umberfield_pedal(TheStrongman strongman "The Strongman" Stmn "Germanium fuzz" SOURCES strongman/Strongman.cpp common/Processor.cpp LIBS PedalFonts)
 # The Bulbs Two has two panels with the same knobs in the same places: the 1940s table radio, and the plain one it began with (-DBULBS_TWO_PLAIN_PANEL=ON)
 option(BULBS_TWO_PLAIN_PANEL "Build The Bulbs Two with its plain panel" OFF)
 juce_add_binary_data(BulbsTwoFonts NAMESPACE BulbsTwoFonts HEADER_NAME BulbsTwoFonts.h SOURCES
@@ -97,3 +98,5 @@ add_executable(BulbsTwoDspTest tests/BulbsTwoDspTest.cpp)
 add_test(NAME BulbsTwoDspTest COMMAND BulbsTwoDspTest)
 add_executable(HenDspTest tests/HenDspTest.cpp)
 add_test(NAME HenDspTest COMMAND HenDspTest)
+add_executable(StrongmanDspTest tests/StrongmanDspTest.cpp)
+add_test(NAME StrongmanDspTest COMMAND StrongmanDspTest)

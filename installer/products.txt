@@ -4,3 +4,4 @@ BurntUmber|Burnt Umber|D30981F6-EC21-427C-94B0-36756204B1DA|umber|Umbr
 TheUlysses|The Ulysses|9070E738-525E-4CDC-AD13-F926A65CB3DD|ulysses|Ulys
 TheBulbsTwo|The Bulbs Two|25A581FE-73B9-49D1-88BC-0274AF0DFDD1|bulbstwo|Blb2
 FreeRangeHen|Free Range Hen|2FC3B077-ACD3-4146-BA3C-C45BE4BDA9AF|hen|Frhn
+TheStrongman|The Strongman|B1F398A1-89FA-4BD3-9656-78570F091248|strongman|Stmn

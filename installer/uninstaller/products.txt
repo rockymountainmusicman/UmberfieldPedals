@@ -70,3 +70,4 @@ Cabby|Cabby|Cabby|{EF84171F-59E2-475A-88F1-BCDF7891C2BA}|||
 SpaceMod|Space Mod|Space Mod|{EF3C1B7A-52D8-4E96-A1F4-6B0D9C27E835}|||
 PhaserFlanger|ThePhlazer|ThePhlazer|{BE09CEE5-CF7C-4025-9F83-DB947B76053B}|||
 FreeRangeHen|Free Range Hen|Free Range Hen|{2FC3B077-ACD3-4146-BA3C-C45BE4BDA9AF}|||
+TheStrongman|The Strongman|The Strongman|{B1F398A1-89FA-4BD3-9656-78570F091248}|||
