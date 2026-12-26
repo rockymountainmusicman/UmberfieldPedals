@@ -58,3 +58,23 @@ After the Sola Sound Tone Bender Professional Mk II (1966). The whole circuit, t
 - With Bookends on, the booster stands between the guitar and the fuzz, so the pickup is no longer loaded, whatever "Plugged Into" says.
 
 Approximated: apart from the MP42 set, no real pedal was measured. Gain, leakage, capacitance and speed are rated or typical values for each type, chosen so the resting voltages match. "Guitar" uses the Free Range Hen's typical Telecaster pickup. Room temperature only. The hardest notes at the top of the neck leave false tones about 43 dB down with the 2N652A and 44 or more with the others.
+
+## Umberstein
+Umberto's idea: "rip apart the circuitry of the Clariphonic and the Aphex and try to make a Frankenstein out of those." An independent design from published descriptions, not a copy of either circuit board, and not affiliated with Kush Audio or Aphex. `tests/UmbersteinDspTest.cpp` checks it.
+
+From the Clariphonic (Kush Audio's manual and Sound on Sound's review):
+- The untouched signal always goes through, and boosts are added beside it. Here it is not filtered or resampled at all, only delayed to line up. With Focus and Clarity at 0 the output is the input, bit for bit.
+- Focus from about 800 Hz (Lift) or 3 kHz (Open), Tight (eases off above 14 kHz) or Diffuse. Clarity from about 5, 9, 19 or 39 kHz (Presence, Sheen, Shimmer, Silk). The slopes are not published; one capacitor each is assumed. The most boost is 15 dB for each, where the maker says 14 to 16.
+
+From the Aphex (US patents 4,150,253 and 5,424,488, both listed as expired):
+- The two-pole Butterworth high-pass that feeds the harmonics. Its corner is wherever Focus is set. Umberto's five Aphex captures fit a two-pole high-pass between 808 and 2860 Hz, close to Lift and Open.
+- The 1993 diode circuit: a diode charges 0.1 uF through 4.7k and a 270k resistor empties it, so new notes pass and held ones shut themselves out. It compares the sound with itself, so soft playing sparks nearly as much as hard, up to the soft ceiling below. Life turns the 270k down to 390 ohms, where the diode clips one side of the wave all the time, as the 1977 circuit did.
+
+New here:
+- Graft. Clarity's shelf can be fed the recording's own treble, treble grown from the Focus range, or a mix. An equalizer alone can only raise what was recorded, hiss included.
+- The part of the diode's output that is only a copy of its input is taken out. The filters turn that copy's phase, and beside the untouched signal it digs a dip. The real unit has a small one; here at high settings it would have been about 10 dB.
+- Loudness is evened out, so Life and Lift or Open do not act as volume knobs, and grown treble is about as loud as the recording's own. Measured on Umberto's guitar tracks and mixes.
+
+Grown treble bends into a soft ceiling at 0.35, so a loud mix does not come out full of spikes.
+
+Approximated: the diode is a smooth corner about 3 mV wide. Nothing was matched to a Clariphonic. The added part runs at about 192 kHz. The delay is 59 samples at 44.1 and 48 kHz, 51 at 88.2 and 96, none above, and is reported to the host.

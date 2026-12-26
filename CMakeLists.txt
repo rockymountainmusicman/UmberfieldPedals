@@ -16,7 +16,10 @@ FetchContent_MakeAvailable(JUCE)
 
 # ---- one call for each pedal: folder, product name, four-letter code, one line about it, sources, link libraries ----
 function(umberfield_pedal target folder product code description)
-    cmake_parse_arguments(P "" "" "SOURCES;LIBS" ${ARGN})
+    cmake_parse_arguments(P "" "CHECK" "SOURCES;LIBS;CATEGORIES" ${ARGN})
+    if(NOT P_CATEGORIES)
+        set(P_CATEGORIES Fx Distortion)
+    endif()
     string(TOLOWER ${target} id)
     juce_add_plugin(${target}
         COMPANY_NAME "Umberfield Audio"
@@ -33,7 +36,7 @@ function(umberfield_pedal target folder product code description)
         NEEDS_MIDI_INPUT FALSE
         NEEDS_MIDI_OUTPUT FALSE
         COPY_PLUGIN_AFTER_BUILD FALSE
-        VST3_CATEGORIES Fx Distortion
+        VST3_CATEGORIES ${P_CATEGORIES}
         ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/${folder}/icon/icon.png")
 
     # JUCE has just made an .ico or .icns from icon.png. Ours go in their place: they have a simpler drawing for the small sizes.
@@ -61,6 +64,9 @@ function(umberfield_pedal target folder product code description)
     if("${target}" STREQUAL "TheBulbsTwo")
         set(check tests/BulbsTwoPluginTest.cpp)
     endif()
+    if(P_CHECK)
+        set(check ${P_CHECK})
+    endif()
     target_sources(${target}Check PRIVATE ${check} ${P_SOURCES})
     target_compile_definitions(${target}Check PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(${target}Check PRIVATE juce::juce_audio_utils ${P_LIBS} juce::juce_recommended_config_flags)
@@ -76,6 +82,7 @@ umberfield_pedal(TheUlysses ulysses "The Ulysses" Ulys "Hard distortion"        
 juce_add_binary_data(HenArt NAMESPACE HenArt HEADER_NAME HenArt.h SOURCES hen/art/hen-ink.png)
 umberfield_pedal(FreeRangeHen hen "Free Range Hen" Frhn "Germanium treble booster" SOURCES hen/Hen.cpp common/Processor.cpp LIBS PedalFonts HenArt)
 umberfield_pedal(TheStrongman strongman "The Strongman" Stmn "Germanium fuzz" SOURCES strongman/Strongman.cpp common/Processor.cpp LIBS PedalFonts)
+umberfield_pedal(Umberstein umberstein "Umberstein" Ubst "Parallel shelves sewn to a harmonics circuit" SOURCES umberstein/Umberstein.cpp LIBS PedalFonts CATEGORIES Fx EQ CHECK tests/UmbersteinPluginTest.cpp)
 # The Bulbs Two has two panels with the same knobs in the same places: the 1940s table radio, and the plain one it began with (-DBULBS_TWO_PLAIN_PANEL=ON)
 option(BULBS_TWO_PLAIN_PANEL "Build The Bulbs Two with its plain panel" OFF)
 juce_add_binary_data(BulbsTwoFonts NAMESPACE BulbsTwoFonts HEADER_NAME BulbsTwoFonts.h SOURCES
@@ -100,3 +107,5 @@ add_executable(HenDspTest tests/HenDspTest.cpp)
 add_test(NAME HenDspTest COMMAND HenDspTest)
 add_executable(StrongmanDspTest tests/StrongmanDspTest.cpp)
 add_test(NAME StrongmanDspTest COMMAND StrongmanDspTest)
+add_executable(UmbersteinDspTest tests/UmbersteinDspTest.cpp)
+add_test(NAME UmbersteinDspTest COMMAND UmbersteinDspTest)
