@@ -39,8 +39,10 @@ inline const Set& kit (int which)
         // sag a little bit to get it to work", so its battery is a tired one. Rated for a gain of 30 to 90, and a gain of 6 at 2 MHz. Its capacitance is estimated
         { { { 2.0e-14, 38, 1.0e-9, 25e-12, 90e-12, 13e-9, 0.5e-6 }, { 2.0e-14, 40, 1.0e-9, 25e-12, 90e-12, 13e-9, 0.5e-6 }, { 2.0e-14, 48, 1.0e-9, 25e-12, 90e-12, 13e-9, 0.5e-6 } }, 100.0e3, 82.0e3, 4.7e3, 910.0e3, 2.2e3 },
         // Texas Instruments 2N117: grown-junction silicon, NPN. A gain of 9 to 20, 7 pF, 4 MHz, and a noise figure of 20 dB, which is loud: ten times the hiss of the 1k it was measured from
-        { { { 3.0e-15, 12, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 }, { 3.0e-15, 13, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 }, { 3.0e-15, 17, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 } }, 100.0e3, 68.0e3, 3.9e3, 560.0e3, 1.5e3, 40.0e-9 } };
-    return sets[(size_t) std::clamp (which, 0, 10)];
+        { { { 3.0e-15, 12, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 }, { 3.0e-15, 13, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 }, { 3.0e-15, 17, 1.0e-9, 7e-12, 40e-12, 40e-9, 1.0e-6 } }, 100.0e3, 68.0e3, 3.9e3, 560.0e3, 1.5e3, 40.0e-9 },
+        // Mullard OC81D, PNP: made to drive a radio's output pair, and found in some Vox and Rotosound Mk IIs. No datasheet could be read, so everything here is estimated. Last, so that saved songs keep their sets
+        { { { 20.0e-6, 60, 3.8e-6, 45e-12, 220e-12, 140e-9, 1.3e-6 }, { 20.0e-6, 65, 3.0e-6, 45e-12, 220e-12, 140e-9, 1.3e-6 }, { 20.0e-6, 90, 3.5e-6, 45e-12, 220e-12, 140e-9, 1.3e-6 } }, 9.0e3, 47.0e3, 8.2e3 } };
+    return sets[(size_t) std::clamp (which, 0, 11)];
 }
 
 struct Parts
