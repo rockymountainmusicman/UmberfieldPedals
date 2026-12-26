@@ -20,6 +20,7 @@ After the Ibanez TS808. Values from ElectroSmash's analysis.
 - 4.7k and 47n to ground, 51k plus a 500k pot in the feedback with 51p and two silicon diodes. The diode voltage is solved at every step (BDF2 and Newton).
 - Tone: 1k and 0.22u, then a 20k pot, 220 ohms and 0.22u around the second amplifier, as one exact transfer function.
 - "More Lows" makes the 47n a 220n, a common modification.
+- "LEDs" puts two red LEDs where the silicon diodes are, another common modification. They let go at about 1.5 V instead of 0.6 V. A trim that follows Drive keeps the two positions about equally loud on a guitar.
 
 ## The Ulysses
 After the ProCo RAT. Values from ElectroSmash's analysis.

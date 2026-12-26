@@ -68,6 +68,11 @@ int main()
         double top = 0, at = 0; for (double f = 80; f < 8000; f *= 1.08) { const double g = gain<C> ({ 0.5, 0.5, 1, 0 }, f); if (g > top) { top = g; at = f; } } check (at > 500 && at < 1300, "the famous middle hump, Hz", at);
         const V y = run<C> (sine (48000, 800, 0.2, 0.8), { 0.6, 0.5, 1, 0 }, 48000); check (tone (y, 1600, 48000) / tone (y, 800, 48000) < 1e-3, "even harmonics: none, the diodes match", tone (y, 1600, 48000) / tone (y, 800, 48000));
         check (gain<C> ({ 0.5, 1, 1, 0 }, 4000) - gain<C> ({ 0.5, 0, 1, 0 }, 4000) > 12, "tone control's reach at 4 kHz, dB", gain<C> ({ 0.5, 1, 1, 0 }, 4000) - gain<C> ({ 0.5, 0, 1, 0 }, 4000));
+        // LEDs: more of the picking comes through, soft playing stays clean, and the switch does not jump in loudness
+        auto rms = [] (const V& v) { double e = 0; for (size_t i = v.size() / 2; i < v.size(); ++i) e += v[i] * v[i]; return db (std::sqrt (e / (double) (v.size() / 2))); };
+        auto kept = [&] (double led) { return rms (run<C> (sine (48000, 220, 0.4, 0.5), { 0.4, 0.5, 0.7, 0, led }, 48000)) - rms (run<C> (sine (48000, 220, 0.025, 0.5), { 0.4, 0.5, 0.7, 0, led }, 48000)); };
+        check (kept (1) > kept (0) + 3, "LEDs keep more of 24 dB of picking than silicon, dB more", kept (1) - kept (0));
+        const V soft = run<C> (sine (48000, 220, 0.06, 0.8), { 0.4, 0.5, 0.7, 0, 1 }, 48000); check (tone (soft, 660, 48000) / tone (soft, 220, 48000) < 0.01, "LEDs on a softly played note: third harmonic", tone (soft, 660, 48000) / tone (soft, 220, 48000));
         general<C> ("Burnt Umber, in general");
     }
     {

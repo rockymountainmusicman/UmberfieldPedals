@@ -38,10 +38,10 @@ public:
             g.setFont (label (16.0f)); g.setColour (words.withAlpha (k.over || k.hasKeyboardFocus (false) ? 1.0f : 0.85f)); g.drawText (const_cast<Knob&> (k).getTextFromValue (k.getValue()), w.removeFromTop (18), juce::Justification::centred, false);
         };
         knobs[0].place (442, 322, 58); knobs[1].place (606, 302, 58); knobs[2].place (764, 330, 58); knobs[3].place (130, 432, 29);
-        for (int i = 0; i < 2; ++i)
+        for (int k = 0; k < 4; ++k)                              // four dabs of paint: two for the lows, two for the clipping
         {
-            voices[i]->setBounds (522 + i * 90, 430, 86, 72);     // two dabs of paint
-            voices[i]->draw = [i] (juce::Graphics& g, Box b, const juce::String& t, bool lit, bool over)
+            const int i = k % 2; auto* dabs = k < 2 ? voices[i] : seconds[i]; dabs->setBounds (420 + k * 78 + (k > 1 ? 18 : 0), 436, 78, 70);
+            dabs->draw = [i] (juce::Graphics& g, Box b, const juce::String& t, bool lit, bool over)
             {
                 const auto c = b.withHeight (44).getCentre(); juce::Path dab;
                 for (int n = 0; n <= 40; ++n) { const float a = juce::MathConstants<float>::twoPi * (float) n / 40.0f, q = 1.0f + 0.08f * std::sin (a * 3 + (float) i) + 0.05f * std::sin (a * 5 + 1); const P d (c.x + std::cos (a) * 24 * q, c.y + std::sin (a) * 17 * q); if (n) dab.lineTo (d); else dab.startNewSubPath (d); }
@@ -110,5 +110,6 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
     return new ProcessorFor<umber::Circuit> (Spec { "Burnt Umber", "A warm overdrive that keeps your guitar in the middle of the picture",
         { "Drive", "Tone", "Level" }, { "How much paint. Even at 0 there is some grit; your clean guitar always stays underneath", "Darker to the left, brighter to the right", "How loud it leaves the pedal. Turn it up with little drive to push an amp" },
         "Lows", { "Classic", "More Lows" }, "Classic trims the low strings before the grit, which keeps it tight. More Lows lets them through",
-        { { "First Coat", 4, 5, 7.0f, 0 }, { "Primer", 0.5f, 5.5f, 7.6f, 0 }, { "Raw Sienna", 3, 5, 6.2f, 1 }, { "Tighten the Amp", 1, 6, 8.4f, 0 }, { "Thick Impasto", 7, 4, 5.8f, 1 }, { "Lead in Oils", 8.5f, 5, 6.3f, 0 }, { "Dark Varnish", 6, 2, 6.1f, 1 }, { "All the Paint", 10, 5, 6.2f, 0 } } });
+        { { "First Coat", 4, 5, 7.0f, 0 }, { "Primer", 0.5f, 5.5f, 7.6f, 0 }, { "Raw Sienna", 3, 5, 6.2f, 1 }, { "Tighten the Amp", 1, 6, 8.4f, 0 }, { "Thick Impasto", 7, 4, 5.8f, 1 }, { "Lead in Oils", 8.5f, 5, 6.3f, 0 }, { "Dark Varnish", 6, 2, 6.1f, 1 }, { "All the Paint", 10, 5, 6.2f, 0 } },
+        "Clipping", { "Silicon", "LEDs" }, "Silicon is the classic: thick and even. LEDs let go later, so soft playing stays clean, it breaks up when you dig in, and more of your picking comes through", nullptr, nullptr, false });
 }

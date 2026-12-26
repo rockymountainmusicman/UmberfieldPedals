@@ -16,6 +16,7 @@ struct Spec
     std::vector<Preset> presets;                                 // the first one is how it opens
     const char* second = nullptr; juce::StringArray seconds {}; const char* secondHelp = nullptr;      // a second switch, for the pedal that has one. Presets leave it alone
     const char* extra = nullptr; const char* extraHelp = nullptr;                                       // and something to turn off, on to begin with
+    bool secondIsSource = true;                                  // the second switch says what is plugged in, so Bookends' booster sets it
 };
 
 class Processor : public juce::AudioProcessor

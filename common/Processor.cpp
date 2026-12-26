@@ -36,7 +36,7 @@ bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
 }
 
 // with Bookends on, the booster is the pedal in front: the guitar's pickup never meets the circuit
-Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond == nullptr ? 0.0f : bookends.isOn() ? 1.0f : pSecond->load(), pExtra == nullptr ? 0.0f : pExtra->load() }; }
+Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond == nullptr ? 0.0f : spec.secondIsSource && bookends.isOn() ? 1.0f : pSecond->load(), pExtra == nullptr ? 0.0f : pExtra->load() }; }
 
 void Processor::prepareToPlay (double rate, int block)
 {
@@ -92,6 +92,7 @@ void Processor::getStateInformation (juce::MemoryBlock& d) { if (auto xml = apvt
 void Processor::setStateInformation (const void* data, int size)
 {
     bookends.off();   // songs from before Bookends open without it
+    if (auto* q = apvts.getParameter ("second")) q->setValueNotifyingHost (q->getDefaultValue());   // and songs from before a pedal got its second switch open as they were
     if (auto xml = getXmlFromBinary (data, size)) if (xml->hasTagName (apvts.state.getType())) apvts.replaceState (juce::ValueTree::fromXml (*xml));
 }
 }

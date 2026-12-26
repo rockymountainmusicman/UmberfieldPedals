@@ -5,7 +5,7 @@ Six guitar plugins (VST3, Audio Unit and standalone), built with JUCE 8. Each ha
 | | |
 |---|---|
 | **The Usher** | A two-stage blues overdrive. Two amplifiers run out of volts one after the other, with a tone stack between them. Regular and Fat voices. |
-| **Burnt Umber** | A warm, mid-forward overdrive that keeps the clean guitar underneath. Classic or More Lows. |
+| **Burnt Umber** | A warm, mid-forward overdrive that keeps the clean guitar underneath. Classic or More Lows, clipping on silicon or on LEDs, which keep more of your picking. |
 | **The Ulysses** | A hard distortion with a slow, smooth-topped amplifier. Clips on silicon, germanium or LEDs. |
 | **Free Range Hen** | Umberto's own germanium treble booster, 126 of them built by hand from 2012. Tone, Energy and Volume, a cold or hot transistor, and the guitar's pickup in the circuit. |
 | **The Strongman** | A three-transistor germanium fuzz after the Mk II Tone Bender. Attack, Gate and Level, and a selector with eleven sets of transistors: AC105, AC180, OC71, OC75, OC76, MP42, 2N1304, 2N652A, 2N1372, and the silicon 2N656 and 2N117. |
