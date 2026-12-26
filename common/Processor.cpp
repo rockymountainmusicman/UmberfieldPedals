@@ -16,6 +16,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Processor::layout (const Spe
     l.add (std::make_unique<AudioParameterChoice> (ParameterID { "voice", 1 }, s.voice, s.voices, p.voice));
     if (s.second != nullptr) l.add (std::make_unique<AudioParameterChoice> (ParameterID { "second", 1 }, s.second, s.seconds, 0));
     add ("trim", "Input Trim", { -12.0f, 24.0f }, 0.0f, " dB");
+    if (s.extra != nullptr) l.add (std::make_unique<AudioParameterChoice> (ParameterID { "extra", 1 }, s.extra, StringArray { "Off", "On" }, 1));
     l.add (std::make_unique<AudioParameterBool> (ParameterID { "bypass", 1 }, "Bypass", false));
     return l;
 }
@@ -25,7 +26,7 @@ Processor::Processor (Spec s)
       spec (std::move (s)), apvts (*this, nullptr, "PEDAL", umberfield::Bookends::with (layout (spec)))
 {
     auto p = [this] (const char* id) { return apvts.getRawParameterValue (id); };
-    pDrive = p ("drive"); pTone = p ("tone"); pLevel = p ("level"); pVoice = p ("voice"); pTrim = p ("trim"); pBypass = p ("bypass"); pSecond = p ("second");
+    pDrive = p ("drive"); pTone = p ("tone"); pLevel = p ("level"); pVoice = p ("voice"); pTrim = p ("trim"); pBypass = p ("bypass"); pSecond = p ("second"); pExtra = p ("extra");
 }
 
 bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
@@ -35,7 +36,7 @@ bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
 }
 
 // with Bookends on, the booster is the pedal in front: the guitar's pickup never meets the circuit
-Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond == nullptr ? 0.0f : bookends.isOn() ? 1.0f : pSecond->load() }; }
+Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond == nullptr ? 0.0f : bookends.isOn() ? 1.0f : pSecond->load(), pExtra == nullptr ? 0.0f : pExtra->load() }; }
 
 void Processor::prepareToPlay (double rate, int block)
 {

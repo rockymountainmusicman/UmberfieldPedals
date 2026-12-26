@@ -15,6 +15,7 @@ struct Spec
     const char* voice; juce::StringArray voices; const char* voiceHelp;
     std::vector<Preset> presets;                                 // the first one is how it opens
     const char* second = nullptr; juce::StringArray seconds {}; const char* secondHelp = nullptr;      // a second switch, for the pedal that has one. Presets leave it alone
+    const char* extra = nullptr; const char* extraHelp = nullptr;                                       // and something to turn off, on to begin with
 };
 
 class Processor : public juce::AudioProcessor
@@ -55,7 +56,7 @@ protected:
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout layout (const Spec&);
     Settings settings() const;
-    std::atomic<float>*pDrive, *pTone, *pLevel, *pVoice, *pTrim, *pBypass, *pSecond;
+    std::atomic<float>*pDrive, *pTone, *pLevel, *pVoice, *pTrim, *pBypass, *pSecond, *pExtra;
     juce::AudioBuffer<float> dry; std::array<std::array<float, 16>, 2> past {}; int delay = 0, at = 0;
     juce::SmoothedValue<float> wet, trim;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Processor)

@@ -177,7 +177,7 @@ private:
     std::array<double, N> a {}, x {}, y {};
 };
 
-constexpr int kKnobs = 5;                                                         // knob 0 .. 2 (0 to 1) and two switches
+constexpr int kKnobs = 6;                                                         // knob 0 .. 2 (0 to 1) and three switches
 using Settings = std::array<double, kKnobs>;
 
 // Two channels of a circuit at about 192 kHz. Circuit has  prepare (rate), set (Settings), reset(), double process (double).

@@ -81,23 +81,53 @@ public:
             auto w = k.words(); g.setColour (ink); g.setFont (poster (small ? 17.0f : 24.0f)); g.drawText (k.getName(), w.removeFromTop (small ? 21.0f : 27.0f), juce::Justification::centred, false);
             g.setFont (labelBold (16.0f)); g.setColour (ink.withAlpha (k.over || k.hasKeyboardFocus (false) ? 1.0f : 0.8f)); g.drawText (const_cast<Knob&> (k).getTextFromValue (k.getValue()), w.removeFromTop (18), juce::Justification::centred, false);
         };
-        knobs[0].place (510, 218, 54); knobs[1].place (657, 218, 54); knobs[2].place (804, 218, 54); knobs[3].place (820, 440, 29);
+        knobs[0].place (510, 218, 54); knobs[1].place (657, 218, 54); knobs[2].place (804, 218, 54); knobs[3].place (836, 424, 27);
         auto ticket = [] (juce::Graphics& g, Box b, const juce::String& t, bool lit, bool over)        // sideshow tickets, with a bite out of each end
         {
             b = b.reduced (2); juce::Path k; const float n = 6, m = b.getCentreY(); k.startNewSubPath (b.getX(), b.getY()); k.lineTo (b.getRight(), b.getY()); k.lineTo (b.getRight(), m - n); k.addCentredArc (b.getRight(), m, n, n, 0, 0, -juce::MathConstants<float>::pi); k.lineTo (b.getRight(), b.getBottom()); k.lineTo (b.getX(), b.getBottom()); k.lineTo (b.getX(), m + n); k.addCentredArc (b.getX(), m, n, n, 0, juce::MathConstants<float>::pi, 0); k.closeSubPath();
-            g.setColour (lit ? red : paper.brighter (over ? 0.6f : 0.25f)); g.fillPath (k); g.setColour (ink); g.strokePath (k, juce::PathStrokeType (2.0f)); g.setColour (lit ? paper : ink); g.setFont (labelBold (17)); g.drawText (t, b, juce::Justification::centred, false);
+            g.setColour (lit ? red : paper.brighter (over ? 0.6f : 0.25f)); g.fillPath (k); g.setColour (ink); g.strokePath (k, juce::PathStrokeType (2.0f)); g.setColour (lit ? paper : ink); g.setFont (labelBold (16)); g.drawText (t, b, juce::Justification::centred, false);
         };
-        for (int i = 0; i < voices.size(); ++i) { voices[i]->setBounds (450 + i * 65, 398, 62, 38); voices[i]->draw = ticket; }
-        for (int i = 0; i < seconds.size(); ++i) { seconds[i]->setBounds (450 + i * 141, 482, 137, 38); seconds[i]->draw = ticket; }
+        // the transistors: a radio's selector, a bakelite pointer with a name at every stop. Turn it, or press a name
+        const P hub (556, 446); selector.setName ("Transistors"); selector.setTitle ("Transistors"); selector.setTooltip (proc.spec.voiceHelp); selector.place (hub.x, hub.y, 33); content.addAndMakeVisible (selector);
+        selector.draw = [this] (juce::Graphics& g, const Knob& k, P c, float r, float)
+        {
+            const P to = stop (juce::roundToInt (k.getValue())); const float angle = std::atan2 (to.x, -to.y);
+            g.setColour (ink.withAlpha (0.35f)); g.fillEllipse (c.x - r + 3, c.y - r + 5, r * 2, r * 2); g.setColour (mustard); g.fillEllipse (c.x - r, c.y - r, r * 2, r * 2); g.setColour (ink); g.drawEllipse (c.x - r, c.y - r, r * 2, r * 2, 2.2f);
+            juce::Path beak; beak.startNewSubPath (0, -r * 1.12f); beak.quadraticTo (r * 0.2f, -r * 0.55f, r * 0.42f, 0); beak.quadraticTo (r * 0.46f, r * 0.62f, 0, r * 0.7f); beak.quadraticTo (-r * 0.46f, r * 0.62f, -r * 0.42f, 0); beak.quadraticTo (-r * 0.2f, -r * 0.55f, 0, -r * 1.12f); beak.closeSubPath();
+            beak.applyTransform (juce::AffineTransform::rotation (angle).translated (c)); g.setColour (k.over || k.hasKeyboardFocus (false) ? ink.brighter (0.25f) : ink); g.fillPath (beak); g.setColour (paper); g.drawLine ({ turned (c, angle, r * 0.1f), turned (c, angle, r * 0.98f) }, 2.6f);
+        };
+        for (int i = 0; i < voices.size(); ++i)
+        {
+            const P tip = hub + stop (i); const bool left = tip.x < hub.x;
+            voices[i]->setBounds (Box (left ? tip.x - 58 : tip.x - 4, tip.y - 11, 62, 21).toNearestInt());
+            voices[i]->draw = [left] (juce::Graphics& g, Box b, const juce::String& t, bool lit, bool over)
+            {
+                const float w = juce::GlyphArrangement::getStringWidth (labelBold (16), t) + 10; const Box tag (left ? b.getRight() - 4 - w : b.getX() + 4, b.getY() + 1, w, b.getHeight() - 2);
+                if (lit || over) { g.setColour (lit ? red : paper.brighter (0.6f)); g.fillRoundedRectangle (tag, 3); } g.setColour (lit ? paper : ink); g.setFont (labelBold (16)); g.drawText (t, tag, juce::Justification::centred, false);
+            };
+        }
+        for (int i = 0; i < seconds.size(); ++i) { seconds[i]->setBounds (677, 386 + i * 42, 112, 37); seconds[i]->draw = ticket; }
+        extra->setBounds (677, 474, 112, 26); extra->draw = [] (juce::Graphics& g, Box b, const juce::String& t, bool lit, bool over)
+        {
+            const Box lamp (b.getX() + 6, b.getCentreY() - 6, 12, 12); g.setColour (lit ? red : paper.darker (over ? 0.05f : 0.15f)); g.fillEllipse (lamp); g.setColour (ink); g.drawEllipse (lamp, 2.0f); g.setFont (labelBold (15)); g.drawText (t, b.withTrimmedLeft (24), juce::Justification::centredLeft, false);
+        };
         on.setBounds (764, 532, 112, 46);
         on.draw = [] (juce::Graphics& g, Box b, const juce::String&, bool lit, bool over)              // a little dumbbell
         {
             const float m = b.getCentreY(); g.setColour (lit ? red : iron.brighter (0.6f)); for (float x : { b.getX() + 3, b.getRight() - 25 }) { const Box w (x, b.getY() + 3, 22, b.getHeight() - 6); g.setColour (lit ? red : iron.brighter (0.4f)); g.fillRoundedRectangle (w, 6); g.setColour (ink); g.drawRoundedRectangle (w, 6, 2.4f); }
             const Box bar (b.getX() + 25, m - 14, b.getWidth() - 50, 28); g.setColour (lit ? mustard : paper.darker (over ? 0.05f : 0.15f)); g.fillRect (bar); g.setColour (ink); g.drawRect (bar, 2.4f); g.setFont (poster (20)); g.drawText (lit ? "On" : "Off", bar, juce::Justification::centred, false);
         };
-        on.setTitle ("On"); open();
+        on.setTitle ("On"); turning = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.apvts, "voice", selector); open();
     }
 private:
+    // where each name stands round the selector: up the left side and down the right, evenly spaced so all of them stay readable
+    P stop (int i) const
+    {
+        const int half = voices.size() / 2, side = i < half ? half : voices.size() - half; const bool left = i < half; const float tall = side > 5 ? 53.0f : 48.0f;
+        const float y = tall - 2.0f * tall * (float) (left ? i : voices.size() - 1 - i) / (float) (side - 1), x = std::sqrt (60.0f * 60.0f - y * y);
+        return { left ? -x : x, y };
+    }
+    Knob selector; std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> turning;
     void drawBack (juce::Graphics& g) override
     {
         // a show bill: rays behind the strongman, and the printed sheet around him
@@ -111,7 +141,7 @@ private:
         g.setColour (ink); g.setFont (poster (56)); g.drawText ("The Strongman", Box (28, 18, 410, 60), juce::Justification::centredLeft, false);
         g.setFont (labelBold (16)); g.drawText (proc.spec.tagline, Box (32, 73, 390, 20), juce::Justification::centredLeft, false);
         g.setColour (red); g.fillRect (446, 96, 424, 5); g.fillRect (446, 104, 424, 2); g.setColour (ink.withAlpha (0.5f)); g.fillRect (446, 348, 424, 2);
-        g.setColour (ink); g.setFont (poster (19)); g.drawText ("Transistors", Box (452, 368, 280, 24), juce::Justification::centredLeft, false); g.drawText ("Plugged Into", Box (452, 453, 280, 24), juce::Justification::centredLeft, false);
+        g.setColour (ink); g.setFont (poster (19)); g.drawText ("Transistors", Box (452, 356, 208, 24), juce::Justification::centred, false); g.drawText ("Plugged Into", Box (665, 356, 136, 24), juce::Justification::centred, false);
         drawMaker (g, 452, 544, 26, ink);
         juce::Random rng (31); for (int i = 0; i < 2600; ++i) { g.setColour ((i % 3 ? ink : juce::Colours::white).withAlpha (0.05f + 0.05f * rng.nextFloat())); const float q = 0.8f + rng.nextFloat() * 1.4f; g.fillEllipse (10 + rng.nextFloat() * 878, 10 + rng.nextFloat() * 578, q, q); }   // old ink on old paper
     }
@@ -129,7 +159,8 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new ProcessorFor<strongman::Circuit> (Spec { "The Strongman", "Bends iron bars and guitar notes",
         { "Attack", "Gate", "Level" }, { "How hard the fuzz bites. All the way up is where this circuit lives", "How firmly it shuts between notes. Low lets them ring out, high chops them off. 5 is how the pedal is normally set", "How loud it leaves the pedal" },
-        "Transistors", { "AC105", "OC75", "OC76", "MP42", "AC180" }, "AC105: Umberto's Telefunkens with the cooling fins, from old radio output stages. OC75: the classic set, chunky, and shuts by itself. OC76: a switching transistor, close to the AC105. MP42: the Russian ones with the wide brim. AC180: a bigger radio output transistor, French",
-        { { "Strongman", 10, 5, 5.5f, 0 }, { "Let It Ring", 10, 1, 5.5f, 0 }, { "Chunky Cutoff", 10, 9, 5.5f, 0 }, { "Lighter Lift", 3, 4, 5.8f, 0 }, { "Classic OC75", 10, 5, 5.6f, 1 }, { "Slammed Shut", 10, 9, 5.7f, 1 }, { "Switching Sort", 10, 5, 5.6f, 2 }, { "Rhythm Bar", 6, 6, 5.7f, 2 }, { "Flying Saucers", 10, 5, 5.6f, 3 }, { "Iron Lung", 10, 5, 5.6f, 4 } },
-        "Plugged Into", { "Guitar", "Another Pedal" }, "This circuit loads a guitar's pickup, and that is part of its sound. Pick Guitar for a guitar recorded straight in, and Another Pedal when something else comes before it" });
+        "Transistors", { "AC105", "AC180", "OC71", "OC75", "OC76", "MP42", "2N1304", "2N652A", "2N1372", "2N656", "2N117" }, "AC105: Umberto's Telefunkens with the cooling fins, from old radio output stages. OC75: the classic set, chunky, and shuts by itself. OC76: a switching transistor, close to the AC105. MP42: the Russian ones with the wide brim, matched to a capture of Umberto's own Mark II. AC180: a bigger radio output transistor, French. OC71: the everyday one of the fifties, low gain and dark. 2N1304: American, from old computers. 2N652A: American, the most gain of all. 2N1372: Texas Instruments, close to the OC76. 2N656: Umberto's gold Texas Instruments silicon on a tired battery. It hangs on where the others shut. 2N117: the oldest silicon, very low gain and hissy. Push it with Bookends and Input",
+        { { "Strongman", 10, 5, 5.5f, 0 }, { "Let It Ring", 10, 1, 5.5f, 0 }, { "Chunky Cutoff", 10, 9, 5.5f, 0 }, { "Lighter Lift", 3, 4, 5.8f, 0 }, { "Classic OC75", 10, 5, 5.6f, 3 }, { "Slammed Shut", 10, 9, 5.7f, 3 }, { "Switching Sort", 10, 5, 5.6f, 4 }, { "Rhythm Bar", 6, 6, 5.7f, 4 }, { "Flying Saucers", 10, 5, 5.6f, 5 }, { "Umberto's Mark II", 4.6f, 5, 5.7f, 5 }, { "Iron Lung", 10, 5, 5.6f, 1 }, { "Black Glass", 10, 5, 5.6f, 2 }, { "Adding Machine", 10, 5, 5.5f, 6 }, { "Heavyweight", 10, 5, 5.5f, 7 }, { "Texas Toss", 10, 5, 5.6f, 8 }, { "Gold Medal", 10, 5, 4.8f, 9 }, { "Old Timer", 10, 2, 5.6f, 10 } },
+        "Plugged Into", { "Guitar", "Another Pedal" }, "This circuit loads a guitar's pickup, and that is part of its sound. Pick Guitar for a guitar recorded straight in, and Another Pedal when something else comes before it",
+        "2N117 Hiss", "The 2N117 is a noisy old transistor. Press to hear its hiss, or to take it away. The other ten are quiet either way" });
 }
