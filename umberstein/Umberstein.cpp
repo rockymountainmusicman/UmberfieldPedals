@@ -232,7 +232,7 @@ private:
             juce::Path hills; hills.startNewSubPath (22, 440); hills.quadraticTo (90, 380, 160, 430); hills.quadraticTo (300, 350, 416, 420); hills.lineTo (416, 580); hills.lineTo (22, 580); hills.closeSubPath(); g.setColour (ink); g.fillPath (hills);
         }
         g.setColour (ink); g.drawRect (stage, 3.0f); g.setColour (orange); g.drawRect (bill.reduced (4), 4.0f); g.setColour (ink); g.setFont (poster (62)); g.drawText ("Umberstein", Box (28, 16, 410, 62), juce::Justification::centredLeft, false);
-        g.setFont (labelBold (16)); g.drawText ("Two treble machines, sewn together", Box (32, 75, 390, 20), juce::Justification::centredLeft, false);
+        g.setFont (labelBold (16)); g.drawText ("An overdrive for your high end", Box (32, 75, 390, 20), juce::Justification::centredLeft, false);
         g.setColour (orange); g.fillRect (446, 88, 424, 5); g.fillRect (446, 96, 424, 2); g.setColour (ink.withAlpha (0.5f)); g.fillRect (446, 362, 424, 2); g.fillRect (657, 120, 2, 226);
         g.setColour (ink); g.fillPath (emblem, juce::AffineTransform::scale (26 / 1024.0f).translated (452, 542)); g.setFont (labelBold (16)); g.drawText ("Umberfield Audio", Box (485, 542, 150, 26), juce::Justification::centredLeft, false);
         juce::Random rng (31); for (int i = 0; i < 2600; ++i) { g.setColour ((i % 3 ? ink : juce::Colours::white).withAlpha (0.05f + 0.05f * rng.nextFloat())); const float q = 0.8f + rng.nextFloat() * 1.4f; g.fillEllipse (10 + rng.nextFloat() * 878, 10 + rng.nextFloat() * 578, q, q); }
