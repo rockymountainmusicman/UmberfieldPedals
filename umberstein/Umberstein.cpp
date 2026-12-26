@@ -20,6 +20,7 @@ const std::vector<Preset> presets
     { "Whole Mix, Lightly", 1.5f, 4.0f, 3.0f, 2.0f, 1, 1, 2 },
     { "Shelves Only",     3.5f, 5.0f, 0.0f,  3.0f, 1, 1, 1 },
     { "Harmonics Only",   0.0f, 6.0f, 10.0f, 8.0f, 0, 1, 0 },
+    { "Undying Battery",  0.0f, 7.0f, 10.0f, 4.0f, 1, 1, 0 },      // Umberto: "it reminds me of the dying battery without it dying"
     { "Angry Villagers",  6.5f, 8.0f, 8.0f, 10.0f, 0, 0, 0 },
 };
 }
