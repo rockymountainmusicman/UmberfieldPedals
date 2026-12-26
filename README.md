@@ -1,12 +1,13 @@
 # Umberfield Audio pedals
 
-Four guitar plugins (VST3, Audio Unit and standalone), built with JUCE 8. Each has its own installer.
+Five guitar plugins (VST3, Audio Unit and standalone), built with JUCE 8. Each has its own installer.
 
 | | |
 |---|---|
 | **The Usher** | A two-stage blues overdrive. Two amplifiers run out of volts one after the other, with a tone stack between them. Regular and Fat voices. |
 | **Burnt Umber** | A warm, mid-forward overdrive that keeps the clean guitar underneath. Classic or More Lows. |
 | **The Ulysses** | A hard distortion with a slow, smooth-topped amplifier. Clips on silicon, germanium or LEDs. |
+| **Free Range Hen** | Umberto's own germanium treble booster, 126 of them built by hand from 2012. Tone, Energy and Volume, a cold or hot transistor, and the guitar's pickup in the circuit. |
 | **The Bulbs Two** | The Bulbs with six more tubes: 12AY7, 6SL7, EF86, EL84, 6L6, 6550. Its panel is a 1940s table radio; the plain one it began with is kept in `bulbstwo/plain` (`-DBULBS_TWO_PLAIN_PANEL=ON`). |
 
 How the circuits were modelled, and what is approximated: [docs/circuits.md](docs/circuits.md). These are independent designs and are not affiliated with or endorsed by the makers of any pedal or tube named there.
@@ -24,6 +25,6 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel 4
 ctest --test-dir build -C Release --output-on-failure
 ```
-`cmake --build build --target TheUsherCheck` (or `BurntUmberCheck`, `TheUlyssesCheck`, `TheBulbsTwoCheck`) makes a program that checks the plugin and draws its panel to a picture.
+`cmake --build build --target TheUsherCheck` (or `BurntUmberCheck`, `TheUlyssesCheck`, `TheBulbsTwoCheck`, `FreeRangeHenCheck`) makes a program that checks the plugin and draws its panel to a picture.
 
 The fonts are under the SIL Open Font License; each licence is in `assets/fonts`.

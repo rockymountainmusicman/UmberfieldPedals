@@ -177,7 +177,7 @@ private:
     std::array<double, N> a {}, x {}, y {};
 };
 
-constexpr int kKnobs = 4;                                                         // knob 0 .. 2 (0 to 1) and one switch
+constexpr int kKnobs = 5;                                                         // knob 0 .. 2 (0 to 1) and two switches
 using Settings = std::array<double, kKnobs>;
 
 // Two channels of a circuit at about 192 kHz. Circuit has  prepare (rate), set (Settings), reset(), double process (double).
@@ -222,7 +222,7 @@ private:
         for (int k = 0; k < kKnobs; ++k)
             if (now[(size_t) k] < want[(size_t) k] || now[(size_t) k] > want[(size_t) k])
             {
-                auto& v = now[(size_t) k]; v += (want[(size_t) k] - v) * (k == kKnobs - 1 ? 1.0 : glide);
+                auto& v = now[(size_t) k]; v += (want[(size_t) k] - v) * (k >= 3 ? 1.0 : glide);
                 if (std::abs (v - want[(size_t) k]) < 1.0e-5) v = want[(size_t) k];
                 moved = true;
             }

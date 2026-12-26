@@ -29,3 +29,13 @@ After the ProCo RAT. Values from ElectroSmash's analysis.
 
 ## The Bulbs Two
 The engine and the layout of The Bulbs, with six other tubes: 12AY7, 6SL7, EF86, EL84, 6L6 and 6550. Like the first six these are voicings of how each tube tends to behave, not circuit models. "Pentode" wiring on the 12AY7 and 6SL7, which are triodes, is a sound choice and not something the real tube can do.
+
+## Free Range Hen
+Umberto's own pedal, wired as the D*A*M Red Rooster stripboard layout (a Rangemaster with an NPN transistor), with the part values Umberto gave. The whole circuit is solved at once, about 192,000 times a second. `tests/HenDspTest.cpp` checks it.
+
+- Input: 4.7n (the "5n" orange drop) straight to the base, and 2.2u through the 100k linear Tone pot. 470k and 68k set the base; the 1M only stops the switch from popping.
+- Mullard OC139, a germanium NPN, as an Ebers-Moll transistor with its leakage and capacitances. The emitter goes to ground through Energy (a 5k audio pot) with 22u across it.
+- The 10k audio Volume pot is the collector load, and its wiper feeds the output through 10n. 9 V supply. With Energy up the collector rests near 7 V.
+- The transistor's gain (78), saturation current and capacitances were fitted to nine of Umberto's NAM captures of a real one, with one set of values for all nine and only the knobs free. The remaining error is 2 to 5 % of the signal's energy, averaged over quiet, normal and loud playing.
+- "Cold" and "Hot" are 14 degrees C below and 16 above room temperature. Leakage doubles every 9 degrees. The captures were all made at one temperature, so this part comes from textbook germanium behaviour, not from a measured Hen.
+- "Guitar" puts a single coil's inductance, its lead and the guitar's own pots between the recording and the circuit, because the Hen loads a pickup heavily. These are typical Telecaster values, not measured ones. "Another Pedal" drives it from 1k.

@@ -107,6 +107,7 @@ public:
             k.setDoubleClickReturnValue (true, proc.apvts.getParameter (ids[i])->convertFrom0to1 (proc.apvts.getParameter (ids[i])->getDefaultValue())); content.addAndMakeVisible (k);
         }
         for (int i = 0; i < proc.spec.voices.size(); ++i) { auto* b = voices.add (new Press (proc.spec.voices[i], proc.spec.voiceHelp)); b->onClick = [this, i] { put ("voice", (float) i); }; content.addAndMakeVisible (b); }
+        for (int i = 0; i < proc.spec.seconds.size(); ++i) { auto* b = seconds.add (new Press (proc.spec.seconds[i], proc.spec.secondHelp)); b->onClick = [this, i] { put ("second", (float) i); }; content.addAndMakeVisible (b); }
         on.onClick = [this] { put ("bypass", get ("bypass") > 0.5f ? 0.0f : 1.0f); }; content.addAndMakeVisible (on);
         emblem = juce::Drawable::parseSVGPath (emblemPath);
     }
@@ -130,14 +131,14 @@ protected:
     }
 
     Processor& proc; Look look; const int baseW, baseH;
-    juce::Component content; std::unique_ptr<ufx::PresetBar> presets; Knob knobs[4]; juce::OwnedArray<Press> voices; Press on { "On", "On, or off to hear the guitar alone" };
+    juce::Component content; std::unique_ptr<ufx::PresetBar> presets; Knob knobs[4]; juce::OwnedArray<Press> voices, seconds; Press on { "On", "On, or off to hear the guitar alone" };
     float swell = 0.0f, phase = 0.0f;                           // how loud the playing is (0 to 1, falling slowly) and a clock
     struct Layer final : juce::Component { Panel* owner = nullptr; void paint (juce::Graphics& g) override { this == &owner->back ? owner->drawBack (g) : owner->drawPicture (g); } };
     Layer back, picture;
 
 private:
     void put (const char* id, float v) { auto* q = proc.apvts.getParameter (id); q->beginChangeGesture(); q->setValueNotifyingHost (q->convertTo0to1 (v)); q->endChangeGesture(); sync(); }
-    void sync() { const int v = juce::roundToInt (get ("voice")); for (int i = 0; i < voices.size(); ++i) voices[i]->setToggleState (i == v, juce::dontSendNotification); on.setToggleState (get ("bypass") < 0.5f, juce::dontSendNotification); }
+    void sync() { const int v = juce::roundToInt (get ("voice")); for (int i = 0; i < voices.size(); ++i) voices[i]->setToggleState (i == v, juce::dontSendNotification); if (! seconds.isEmpty()) { const int w = juce::roundToInt (get ("second")); for (int i = 0; i < seconds.size(); ++i) seconds[i]->setToggleState (i == w, juce::dontSendNotification); } on.setToggleState (get ("bypass") < 0.5f, juce::dontSendNotification); }
     void timerCallback() override
     {
         sync(); const float goal = juce::jlimit (0.0f, 1.0f, 1.0f + juce::Decibels::gainToDecibels (proc.loudest.exchange (0.0f), -60.0f) / 42.0f), before = swell;

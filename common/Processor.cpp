@@ -14,6 +14,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Processor::layout (const Spe
     };
     add ("drive", s.knob[0], { 0.0f, 10.0f }, p.drive, ""); add ("tone", s.knob[1], { 0.0f, 10.0f }, p.tone, ""); add ("level", s.knob[2], { 0.0f, 10.0f }, p.level, "");
     l.add (std::make_unique<AudioParameterChoice> (ParameterID { "voice", 1 }, s.voice, s.voices, p.voice));
+    if (s.second != nullptr) l.add (std::make_unique<AudioParameterChoice> (ParameterID { "second", 1 }, s.second, s.seconds, 0));
     add ("trim", "Input Trim", { -12.0f, 24.0f }, 0.0f, " dB");
     l.add (std::make_unique<AudioParameterBool> (ParameterID { "bypass", 1 }, "Bypass", false));
     return l;
@@ -24,7 +25,7 @@ Processor::Processor (Spec s)
       spec (std::move (s)), apvts (*this, nullptr, "PEDAL", layout (spec))
 {
     auto p = [this] (const char* id) { return apvts.getRawParameterValue (id); };
-    pDrive = p ("drive"); pTone = p ("tone"); pLevel = p ("level"); pVoice = p ("voice"); pTrim = p ("trim"); pBypass = p ("bypass");
+    pDrive = p ("drive"); pTone = p ("tone"); pLevel = p ("level"); pVoice = p ("voice"); pTrim = p ("trim"); pBypass = p ("bypass"); pSecond = p ("second");
 }
 
 bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
@@ -33,7 +34,7 @@ bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
     return (in == mono && (out == mono || out == stereo)) || (in == stereo && out == stereo);
 }
 
-Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load() }; }
+Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond != nullptr ? pSecond->load() : 0.0f }; }
 
 void Processor::prepareToPlay (double rate, int block)
 {

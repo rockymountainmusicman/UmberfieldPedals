@@ -9,7 +9,7 @@ shopt -s nullglob
 vst3=("$rel"/VST3/*.vst3)
 [ ${#vst3[@]} -gt 0 ] && { mkdir -p "$out/VST3"; cp -R "${vst3[@]}" "$out/VST3/"; }
 
-# each standalone program gets its own folder. Programs named in HELPERS (for example a scanner) go in with it. ICON names its picture.
+# each standalone program gets its own folder. Programs named in HELPERS (for example a scanner) go in with it.
 from="$rel/Standalone"; [ -d "$from" ] || from="$rel"
 helpers=" ${HELPERS:-} "
 for p in "$from"/*; do
@@ -18,7 +18,7 @@ for p in "$from"/*; do
     case "$helpers" in *" $n "*) continue;; esac
     mkdir -p "$out/Apps/$n"; cp "$p" "$out/Apps/$n/$n"; strip --strip-unneeded "$out/Apps/$n/$n"
     for h in ${HELPERS:-}; do [ -f "$from/$h" ] && cp "$from/$h" "$out/Apps/$n/$h"; done
-    icon="${ICON:-$here/../../icon.png}"; [ -f "$icon" ] && cp "$icon" "$out/Apps/$n/icon.png"
+    icon="$here/../../icon.png"; [ -f "$icon" ] && cp "$icon" "$out/Apps/$n/icon.png"
 done
 [ -d "$out/VST3" ] || [ -d "$out/Apps" ] || { echo "Nothing to install was found in $rel" >&2; exit 1; }
 find "$out/VST3" -name '*.so' -exec strip --strip-unneeded {} + 2>/dev/null || true
