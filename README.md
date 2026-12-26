@@ -29,3 +29,10 @@ ctest --test-dir build -C Release --output-on-failure
 `cmake --build build --target TheUsherCheck` (or `BurntUmberCheck`, `TheUlyssesCheck`, `TheBulbsTwoCheck`, `FreeRangeHenCheck`, `TheStrongmanCheck`) makes a program that checks the plugin and draws its panel to a picture.
 
 The fonts are under the SIL Open Font License; each licence is in `assets/fonts`.
+
+## Bookends
+
+The strip along the bottom puts the two amplifiers of Umberto's hand-built pedal around the whole plugin: a MOSFET booster with a
+fixed 5k resistor in front and a Fetzer Valve JFET stage behind, with a volume knob ahead of the JFET. It is off by default and then a plain wire, so songs
+saved before it sound the same. **Volume** at 0 dB is as loud as without Bookends; higher is louder and warmer. Switched on, the
+two stages add about one sample of delay (0.02 ms), which is not reported to the host. Factory presets leave the strip as it is.

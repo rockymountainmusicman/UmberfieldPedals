@@ -1,6 +1,7 @@
 #pragma once
 #include "Circuit.h"
 #include <juce_audio_utils/juce_audio_utils.h>
+#include "bookends/Bookends.h"
 
 // The plugin around a pedal circuit: three knobs, one switch, input trim, bypass and presets. Each pedal gives a Spec and its circuit.
 namespace pedal
@@ -44,6 +45,7 @@ public:
 
     const Spec spec;
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };              // the pedal's booster and Fetzer Valve, around the whole plugin
     std::atomic<float> loudest { 0.0f };                         // highest input since the picture last asked
 
 protected:

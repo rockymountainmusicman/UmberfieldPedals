@@ -2,6 +2,7 @@
 #include "Emblem.h"
 #include "Processor.h"
 #include "UserPresets.h"
+#include "bookends/BookendsStrip.h"
 #include <PedalFonts.h>
 
 // What every pedal's panel is made of. How it all looks is up to the pedal: it gives the drawing for its knobs, switch and picture.

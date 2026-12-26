@@ -92,7 +92,7 @@ private:
 };
 }
 
-juce::AudioProcessorEditor* pedal::Processor::createEditor() { return new UlyssesPanel (*this); }
+juce::AudioProcessorEditor* pedal::Processor::createEditor() { return umberfield::withBookends (new UlyssesPanel (*this), apvts); }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
