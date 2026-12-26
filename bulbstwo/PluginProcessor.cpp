@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "../common/bookends/BookendsStrip.h"
 #if BULBS_TWO_PLAIN_PANEL
  #include "plain/PluginEditor.h"
 #else
@@ -38,7 +39,7 @@ BulbsTwoProcessor::BulbsTwoProcessor()
     : AudioProcessor (BusesProperties()
                           .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "STATE", createLayout())
+      apvts (*this, nullptr, "STATE", umberfield::Bookends::with (createLayout()))
 {
 }
 
@@ -61,6 +62,7 @@ bulbs2::Params BulbsTwoProcessor::readTubeParams() const
 
 void BulbsTwoProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
+    bookends.prepare (sampleRate);
     sr = sampleRate;
     maxBlock = juce::jmax (64, samplesPerBlock);
 
@@ -93,6 +95,7 @@ void BulbsTwoProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 
 void BulbsTwoProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int numCh = juce::jmin (buffer.getNumChannels(), 2);
     if (numCh == 0) return;
@@ -193,7 +196,7 @@ void BulbsTwoProcessor::applyPreset (int index)
     if (! juce::isPositiveAndBelow (index, (int) t.size())) return;
 
     // every preset sets the output too, so that they all come out about as loud: 3 dB over a dry Telecaster, or level with it for the mix bus
-    for (auto* prm : getParameters())
+    for (auto* prm : umberfield::Bookends::others (getParameters()))
         if (auto* p = dynamic_cast<juce::RangedAudioParameter*> (prm))
             p->setValueNotifyingHost (p->getDefaultValue());
 
@@ -202,7 +205,7 @@ void BulbsTwoProcessor::applyPreset (int index)
             p->setValueNotifyingHost (p->convertTo0to1 (kv.second));
 }
 
-juce::AudioProcessorEditor* BulbsTwoProcessor::createEditor() { return new BulbsTwoEditor (*this); }
+juce::AudioProcessorEditor* BulbsTwoProcessor::createEditor() { return umberfield::withBookends (new BulbsTwoEditor (*this), apvts); }
 
 void BulbsTwoProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
@@ -211,6 +214,7 @@ void BulbsTwoProcessor::getStateInformation (juce::MemoryBlock& dest)
 
 void BulbsTwoProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
             apvts.replaceState (juce::ValueTree::fromXml (*xml));

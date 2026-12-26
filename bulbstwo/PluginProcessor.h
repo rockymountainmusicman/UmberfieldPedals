@@ -3,6 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
 #include "BulbsDsp.h"
+#include "../common/bookends/Bookends.h"
 
 // The Bulbs Two: tube saturator (six tube voicings, triode / pentode, bias, drive, mix, high-pass and low-pass).
 class BulbsTwoProcessor : public juce::AudioProcessor
@@ -34,6 +35,7 @@ public:
     void setStateInformation (const void*, int) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };   // the pedal's booster and Fetzer Valve, around the whole plugin
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
 
     bulbs2::Params readTubeParams() const;       // for the editor's curve

@@ -47,7 +47,7 @@ int main (int argc, char** argv)
         }
     }
     {
-        auto p = make(); std::unique_ptr<juce::AudioProcessorEditor> ed (p->createEditor()); auto* panel = dynamic_cast<Panel*> (ed.get());
+        auto p = make(); std::unique_ptr<juce::AudioProcessorEditor> ed (p->createEditor()); auto* panel = dynamic_cast<Panel*> (static_cast<umberfield::BookendsEditor*> (ed.get())->inside());
         auto shot = [&] (const char* name, float scale) { auto f = dir.getChildFile (juce::String (name) + ".png"); f.deleteFile(); juce::FileOutputStream o (f); juce::PNGImageFormat().writeImageToStream (ed->createComponentSnapshot (ed->getLocalBounds(), true, scale), o); };
         panel->pose (0.0f, 0.4f); shot ("quiet", 1.0f); panel->pose (0.62f, 1.3f); shot ("playing", 1.6f); set (*p, "voice", 1); set (*p, "drive", 9.5f); set (*p, "tone", 2); panel->pose (0.95f, 2.6f); shot ("loud", 1.0f);
         set (*p, "bypass", 1); ed->setSize (ed->getWidth() * 2 / 3, ed->getHeight() * 2 / 3); panel->pose (0, 0); shot ("small", 1.0f);

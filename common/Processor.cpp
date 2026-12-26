@@ -21,7 +21,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Processor::layout (const Spe
 
 Processor::Processor (Spec s)
     : AudioProcessor (BusesProperties().withInput ("Input", juce::AudioChannelSet::stereo(), true).withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      spec (std::move (s)), apvts (*this, nullptr, "PEDAL", layout (spec))
+      spec (std::move (s)), apvts (*this, nullptr, "PEDAL", umberfield::Bookends::with (layout (spec)))
 {
     auto p = [this] (const char* id) { return apvts.getRawParameterValue (id); };
     pDrive = p ("drive"); pTone = p ("tone"); pLevel = p ("level"); pVoice = p ("voice"); pTrim = p ("trim"); pBypass = p ("bypass");
@@ -37,6 +37,7 @@ Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->loa
 
 void Processor::prepareToPlay (double rate, int block)
 {
+    bookends.prepare (rate);
     delay = juce::jmin (15, start (rate, settings())); setLatencySamples (delay); past = {}; at = 0; dry.setSize (2, juce::jmax (1, block));
     wet.reset (rate, 0.01); wet.setCurrentAndTargetValue (pBypass->load() > 0.5f ? 0.0f : 1.0f);
     trim.reset (rate, 0.02); trim.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (pTrim->load()));
@@ -44,6 +45,7 @@ void Processor::prepareToPlay (double rate, int block)
 
 void Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int total = buffer.getNumSamples(), chans = juce::jmin (2, getMainBusNumInputChannels(), buffer.getNumChannels());
     if (total == 0 || chans == 0) return;
@@ -86,6 +88,7 @@ void Processor::applyPreset (int i)
 void Processor::getStateInformation (juce::MemoryBlock& d) { if (auto xml = apvts.copyState().createXml()) copyXmlToBinary (*xml, d); }
 void Processor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size)) if (xml->hasTagName (apvts.state.getType())) apvts.replaceState (juce::ValueTree::fromXml (*xml));
 }
 }
