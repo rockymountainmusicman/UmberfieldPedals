@@ -18,14 +18,15 @@ inline const Set& kit (int which)
     static const Set sets[] = {
         // Telefunken AC105, the long glass one with a cooling fin: a small radio's output transistor. A bigger crystal, so more leakage and capacitance, and modest gain
         { { { 22.0e-6, 40, 5.5e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 }, { 22.0e-6, 45, 4.5e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 }, { 22.0e-6, 65, 5.0e-6, 55e-12, 300e-12, 180e-9, 1.6e-6 } }, 6.8e3, 47.0e3, 8.2e3 },
-        // Telefunken AC160: low noise, so little leakage, and more gain. The base resistor is the
-        // 100k of the low-leakage originals, and the second collector's is trimmed until the third rests where a vintage one does, near 8.3 V
-        { { { 9.0e-6, 85, 1.1e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 }, { 9.0e-6, 85, 0.9e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 }, { 9.0e-6, 115, 1.3e-6, 22e-12, 120e-12, 90e-9, 0.7e-6 } }, 100.0e3, 82.0e3, 8.2e3 },
         // Mullard OC75: what most of the originals had
         { { { 14.0e-6, 65, 4.0e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 }, { 14.0e-6, 70, 3.0e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 }, { 14.0e-6, 110, 3.5e-6, 40e-12, 200e-12, 180e-9, 1.4e-6 } }, 10.0e3, 47.0e3, 8.2e3 },
         // OC76: a switching transistor, less gain and as much leakage
-        { { { 18.0e-6, 45, 4.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 50, 3.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 75, 4.0e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 } }, 10.0e3, 47.0e3, 8.2e3 } };
-    return sets[(size_t) std::clamp (which, 0, 3)];
+        { { { 18.0e-6, 45, 4.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 50, 3.5e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 }, { 18.0e-6, 75, 4.0e-6, 45e-12, 200e-12, 180e-9, 1.4e-6 } }, 10.0e3, 47.0e3, 8.2e3 },
+        // Soviet MP42B, the metal can with a wide brim: a small switching transistor. Rated for a gain of 45 to 100, and most sold today measure 50 to 70. The rest is estimated
+        { { { 12.0e-6, 52, 3.0e-6, 32e-12, 150e-12, 110e-9, 1.0e-6 }, { 12.0e-6, 58, 2.5e-6, 32e-12, 150e-12, 110e-9, 1.0e-6 }, { 12.0e-6, 72, 3.0e-6, 32e-12, 150e-12, 110e-9, 1.0e-6 } }, 15.0e3, 56.0e3, 8.2e3 },
+        // AC180, French, by COSEM: a radio's output transistor, 1.5 amps, 60 pF and 1 MHz. The largest crystal here, so it takes the smallest resistors. Its gain at these small currents and its leakage are estimated
+        { { { 45.0e-6, 70, 7.0e-6, 60e-12, 400e-12, 160e-9, 1.8e-6 }, { 45.0e-6, 75, 6.0e-6, 60e-12, 400e-12, 160e-9, 1.8e-6 }, { 45.0e-6, 100, 6.5e-6, 60e-12, 400e-12, 160e-9, 1.8e-6 } }, 1.8e3, 22.0e3, 8.2e3 } };
+    return sets[(size_t) std::clamp (which, 0, 4)];
 }
 
 struct Parts

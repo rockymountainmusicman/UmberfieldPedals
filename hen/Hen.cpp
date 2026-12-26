@@ -107,7 +107,7 @@ private:
 };
 }
 
-juce::AudioProcessorEditor* pedal::Processor::createEditor() { return new HenPanel (*this); }
+juce::AudioProcessorEditor* pedal::Processor::createEditor() { return umberfield::withBookends (new HenPanel (*this), apvts); }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {

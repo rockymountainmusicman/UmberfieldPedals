@@ -34,7 +34,8 @@ bool Processor::isBusesLayoutSupported (const BusesLayout& b) const
     return (in == mono && (out == mono || out == stereo)) || (in == stereo && out == stereo);
 }
 
-Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond != nullptr ? pSecond->load() : 0.0f }; }
+// with Bookends on, the booster is the pedal in front: the guitar's pickup never meets the circuit
+Settings Processor::settings() const { return { pDrive->load() * 0.1, pTone->load() * 0.1, pLevel->load() * 0.1, pVoice->load(), pSecond == nullptr ? 0.0f : bookends.isOn() ? 1.0f : pSecond->load() }; }
 
 void Processor::prepareToPlay (double rate, int block)
 {

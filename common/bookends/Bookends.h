@@ -50,6 +50,8 @@ public:
 
     void prepare (double rate) { front.prepare (rate); back.prepare (rate); }
 
+    bool isOn() const { return playing(); }
+
     void off() { for (auto* id : { switchId, volumeId }) if (auto* p = tree.getParameter (id)) p->setValueNotifyingHost (p->getDefaultValue()); }
 
     class Around
