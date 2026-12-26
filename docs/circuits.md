@@ -49,7 +49,7 @@ After the Sola Sound Tone Bender Professional Mk II (1966). The whole circuit, t
 - With OC75s and Gate at 5 the collectors rest at 8.5, 0.12 and 8.3 V. Vintage ones are reported at 8.5, 0.13 to 0.32 and 7.5 to 8.5 V.
 - Gate is the second transistor's collector resistor, a trimmer in many builds. 5 is the normal value. The original has only Attack and Level.
 - AC105 is the set Umberto asked for: Telefunken's small output transistor of about 1959, in long glass with a cooling fin. No datasheet could be read, so its gain (40, 45 and 65), leakage and capacitance are estimates for a small germanium output transistor. It succeeded the OC602 spez, which is listed as a stand-in for the OC76.
-- MP42 stands for the Soviet MP42B, a small metal can with a wide brim. Its rated gain is 45 to 100 and most sold today measure 50 to 70, so 52, 58 and 72 are used. The rest is estimated. Umberto has yet to confirm that it is the type in their pedals.
+- MP42 stands for the Soviet MP42B, a small metal can with a wide brim. Its rated gain is 45 to 100 and most sold today measure 50 to 70, so 52, 58 and 72 are used. The rest is estimated. Umberto confirmed from photos that this is the type they used.
 - AC180 is a French output transistor by COSEM: 1.5 A, 60 pF, 1 MHz (Electronics Notes). Its crystal is the largest here, so it takes smaller resistors, 1.8k and 22k, to rest at about the same voltages. Its gain at these small currents and its leakage are estimates.
 - With Bookends on, the booster stands between the guitar and the fuzz, so the pickup is no longer loaded, whatever "Plugged Into" says.
 
